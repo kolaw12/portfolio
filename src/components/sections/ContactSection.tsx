@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AnimatedText } from "@/components/motion/AnimatedText";
 import { motion } from "framer-motion";
-import { Send, Mail, MapPin, CheckCircle } from "lucide-react";
+import { Send, Mail, Phone, MapPin, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
 
 export function ContactSection() {
@@ -72,7 +72,7 @@ export function ContactSection() {
 
                 <ScrollReveal delay={0.1}>
                     <p className="section-description" style={{ marginBottom: 48 }}>
-                        Have a project in mind or want to chat about AI? I&apos;m always
+                        Have a project in mind or want to chat about ML? I&apos;m always
                         open to new opportunities and interesting conversations.
                     </p>
                 </ScrollReveal>
@@ -135,6 +135,57 @@ export function ContactSection() {
                                         }}
                                     >
                                         kolawolemoses50@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div
+                                className="glass-card"
+                                style={{
+                                    padding: 24,
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 16,
+                                }}
+                            >
+                                <div
+                                    style={{
+                                        width: 48,
+                                        height: 48,
+                                        borderRadius: "var(--radius-md)",
+                                        background: "var(--color-bg-overlay)",
+                                        border: "1px solid var(--color-border)",
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        flexShrink: 0,
+                                    }}
+                                >
+                                    <Phone
+                                        size={20}
+                                        style={{ color: "var(--color-accent-primary)" }}
+                                    />
+                                </div>
+                                <div>
+                                    <div
+                                        style={{
+                                            fontSize: "var(--text-sm)",
+                                            color: "var(--color-text-muted)",
+                                            marginBottom: 2,
+                                        }}
+                                    >
+                                        Phone
+                                    </div>
+                                    <a
+                                        href="tel:+2349151587824"
+                                        style={{
+                                            fontSize: "var(--text-base)",
+                                            color: "var(--color-text-primary)",
+                                            textDecoration: "none",
+                                            fontWeight: 500,
+                                        }}
+                                    >
+                                        +234 915 158 7824
                                     </a>
                                 </div>
                             </div>

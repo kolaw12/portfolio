@@ -94,7 +94,7 @@ export function ExperienceSection() {
                         <ScrollReveal delay={0.2}>
                             <p style={{ color: "var(--color-text-secondary)", marginBottom: 40, lineHeight: 1.7 }}>
                                 A chronological log of my evolution as an engineer. From university research
-                                to building production AI agents, each step has been a milestone in
+                                to building production ML systems, each step has been a milestone in
                                 bridging complexity with usability.
                             </p>
                         </ScrollReveal>
