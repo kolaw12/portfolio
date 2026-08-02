@@ -6,15 +6,15 @@ import { Counter } from "@/components/ui/Counter";
 
 const STATS = [
     { number: "15+", label: "Projects Shipped" },
-    { number: "8+", label: "AI/ML Systems" },
+    { number: "8+", label: "ML Systems" },
     { number: "45", label: "GitHub Repos" },
     { number: "2+", label: "Years Experience" },
 ];
 
 const HIGHLIGHTS = [
     {
-        title: "AI & Machine Learning",
-        description: "Deep expertise in LLMs, NLP, computer vision, and building production ML pipelines.",
+        title: "Machine Learning",
+        description: "Deep expertise in model training, NLP, computer vision, and building production ML pipelines.",
     },
     {
         title: "Full-Stack Development",
@@ -74,11 +74,11 @@ export function AboutSection() {
                                 marginBottom: 24,
                             }}
                         >
-                            I&apos;m an AI Engineer dedicated to building intelligent systems that
+                            I&apos;m an ML Engineer dedicated to building machine learning systems that
                             bridge the gap between research and real-world production.
                         </p>
                         <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, marginBottom: 24, maxWidth: 520 }}>
-                            My focus is on LLMs, Agentic workflows, and robust MLOps pipelines
+                            My focus is on model training, deployment, and robust MLOps pipelines
                             that deliver measurable value. Moses Kolawole.
                         </p>
                         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>

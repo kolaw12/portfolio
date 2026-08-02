@@ -10,7 +10,7 @@ const SOCIAL_LINKS = [
 ];
 
 const MARQUEE_TEXT =
-    "AI Engineer • Machine Learning • LLMs • Full-Stack • Prompt Engineering • Deep Learning • NLP • Computer Vision • ";
+    "ML Engineer • Machine Learning • MLOps • Full-Stack • Deep Learning • NLP • Computer Vision • Model Deployment • ";
 
 export function Footer() {
     return (
@@ -76,7 +76,7 @@ export function Footer() {
                             lineHeight: 1.6,
                         }}
                     >
-                        Building intelligent systems that ship, scale, and survive.
+                        Building machine learning systems that ship, scale, and survive.
                     </p>
                 </div>
 

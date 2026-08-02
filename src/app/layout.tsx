@@ -9,21 +9,21 @@ import { ParallaxBackground } from "@/components/ui/ParallaxBackground";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-    title: "Moses Kolawole | AI Engineer Portfolio",
+    title: "Moses Kolawole | ML Engineer Portfolio",
     description:
-        "Portfolio of Moses Kolawole — AI Engineer specializing in building intelligent systems, LLMs, and production-grade AI solutions. View projects, skills, and get in touch.",
-    keywords: ["AI Engineer", "Machine Learning", "LLM", "Portfolio", "Moses Kolawole", "MK"],
+        "Portfolio of Moses Kolawole — ML Engineer specializing in building and shipping production machine learning systems. View projects, skills, and get in touch.",
+    keywords: ["ML Engineer", "Machine Learning", "MLOps", "Portfolio", "Moses Kolawole", "MK"],
     authors: [{ name: "Moses Kolawole" }],
     openGraph: {
-        title: "Moses Kolawole | AI Engineer",
-        description: "Building intelligent systems that ship, scale, and survive.",
+        title: "Moses Kolawole | ML Engineer",
+        description: "Building machine learning systems that ship, scale, and survive.",
         type: "website",
         locale: "en_US",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Moses Kolawole | AI Engineer",
-        description: "Building intelligent systems that ship, scale, and survive.",
+        title: "Moses Kolawole | ML Engineer",
+        description: "Building machine learning systems that ship, scale, and survive.",
     },
     robots: { index: true, follow: true },
 };

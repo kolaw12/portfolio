@@ -7,15 +7,15 @@ import { AnimatedText } from "@/components/motion/AnimatedText";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Github, Bot, BrainCircuit, Cpu, MessageSquare, Globe, ShoppingBag, Activity, GraduationCap } from "lucide-react";
 
-const CATEGORIES = ["All", "AI/ML", "LLM", "Full-Stack", "Automation"];
+const CATEGORIES = ["All", "ML", "Full-Stack", "Automation"];
 
 const PROJECTS = [
     {
         title: "StudyMate AI",
         description:
-            "Intelligent study companion powered by LLMs — document processing, voice narration, quiz generation, and text-to-speech for learning material.",
-        categories: ["LLM"],
-        tags: ["FastAPI", "React", "LLM", "TTS", "OCR"],
+            "Intelligent study companion powered by ML models — document processing, voice narration, quiz generation, and text-to-speech for learning material.",
+        categories: ["ML"],
+        tags: ["FastAPI", "React", "NLP", "TTS", "OCR"],
         icon: BrainCircuit,
         href: "https://github.com/kolaw12/studymate-ai.git",
         github: "https://github.com/kolaw12/studymate-ai.git",
@@ -61,9 +61,9 @@ const PROJECTS = [
     {
         title: "AI Quiz Generator",
         description:
-            "RAG-based system for generating JAMB past questions using Large Language Models and document retrieval techniques.",
-        categories: ["AI/ML"],
-        tags: ["Python", "RAG", "LLM", "Pinecone", "OpenAI"],
+            "Retrieval-based system for generating JAMB past questions using document embeddings and semantic search techniques.",
+        categories: ["ML"],
+        tags: ["Python", "Retrieval", "Embeddings", "Pinecone", "OpenAI"],
         icon: Bot,
         href: "https://github.com/kolaw12/ai-quiz-generator",
         github: "https://github.com/kolaw12/ai-quiz-generator",
@@ -84,7 +84,7 @@ const PROJECTS = [
         title: "MLOps Pipeline",
         description:
             "End-to-end machine learning pipeline orchestrating data ingestion, training, evaluation, and deployment with MLflow.",
-        categories: ["AI/ML", "Automation"],
+        categories: ["ML", "Automation"],
         tags: ["Python", "MLflow", "DVC", "Docker", "CI/CD"],
         icon: Cpu,
         href: "https://github.com/kolaw12/MLops-end-end-project",
@@ -157,8 +157,8 @@ export function ProjectsSection() {
 
                 <ScrollReveal delay={0.1}>
                     <p className="section-description" style={{ marginBottom: 40 }}>
-                        A selection of projects showcasing my expertise in AI engineering,
-                        from LLM applications to production ML systems.
+                        A selection of projects showcasing my expertise in ML engineering,
+                        from data pipelines to production ML systems.
                     </p>
                 </ScrollReveal>
 

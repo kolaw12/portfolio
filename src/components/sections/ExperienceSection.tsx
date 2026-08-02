@@ -11,24 +11,24 @@ const EXPERIENCES = [
         period: "2025 - Present",
         concurrent: true,
         description:
-            "Intensive research and development fellowship focused on advanced AI architectures, agentic systems, and production-grade ML solutions.",
+            "Intensive research and development fellowship focused on advanced ML architectures, model training pipelines, and production-grade ML solutions.",
         highlights: [
-            "Conducted research on agentic AI workflows and autonomous systems",
+            "Conducted research on advanced ML architectures and model optimization",
             "Developed end-to-end MLOps pipelines for medical diagnostic tools",
-            "Collaborated on RAG-based educational tools for national examinations",
+            "Collaborated on NLP-based educational tools for national examinations",
         ],
     },
     {
-        role: "AI Engineer",
+        role: "ML Engineer",
         company: "FreeLance / Projects",
         period: "2023 - Present",
         concurrent: true,
         description:
-            "Building production-grade AI applications including LLM-powered study tools, document processors, and chatbot frameworks. Designing scalable ML pipelines and APIs.",
+            "Building production-grade ML applications including intelligent study tools, document processors, and recommendation frameworks. Designing scalable ML pipelines and APIs.",
         highlights: [
-            "Developed StudyMate AI — an LLM-powered learning platform",
+            "Developed StudyMate AI — an ML-powered learning platform",
             "Built document intelligence pipeline with OCR and NLP",
-            "Created reusable prompt engineering toolkit",
+            "Created reusable model evaluation toolkit",
         ],
     },
     {
@@ -36,7 +36,7 @@ const EXPERIENCES = [
         company: "Projects & Open Source",
         period: "2022 - 2023",
         description:
-            "Full-stack development with focus on Python backends, React frontends, and integrating AI capabilities into web applications.",
+            "Full-stack development with focus on Python backends, React frontends, and integrating ML capabilities into web applications.",
         highlights: [
             "Built full-stack library management system",
             "Contributed to open-source ML tools",
@@ -48,10 +48,10 @@ const EXPERIENCES = [
         company: "University",
         period: "2021 - 2025",
         description:
-            "Pursuing a degree in Computer Science with focus on Artificial Intelligence, Machine Learning, and Software Engineering fundamentals.",
+            "Pursuing a degree in Computer Science with focus on Machine Learning and Software Engineering fundamentals.",
         highlights: [
-            "Specialized coursework in AI & Machine Learning",
-            "Research in NLP and language models",
+            "Specialized coursework in Machine Learning",
+            "Research in NLP and predictive modeling",
             "Active in tech communities and hackathons",
         ],
     },
@@ -62,7 +62,7 @@ const AT_A_GLANCE = [
     { label: "Current role", value: "AI Fellow — NUPAT AI Fellowship" },
     { label: "Applications shipped", value: "15+" },
     { label: "Repositories", value: "45" },
-    { label: "Core stack", value: "Next.js, Python, PyTorch, LLMs, MLOps" },
+    { label: "Core stack", value: "Next.js, Python, PyTorch, Scikit-learn, MLOps" },
 ];
 
 export function ExperienceSection() {

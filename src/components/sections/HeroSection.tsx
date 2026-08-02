@@ -81,7 +81,7 @@ export function HeroSection() {
 
                     {/* Subtitle */}
                     <Typewriter
-                        text="AI Engineer crafting production-grade LLM applications, machine learning pipelines, and intelligent automation that ships, scales, and survives."
+                        text="ML Engineer crafting production-grade machine learning pipelines, model training systems, and MLOps infrastructure that ships, scales, and survives."
                         as="p"
                         delay={1.2}
                         speed={0.03}
@@ -158,7 +158,7 @@ export function HeroSection() {
                             textTransform: "uppercase",
                         }}
                     >
-                        AI Engineer
+ML Engineer
                     </div>
                 </motion.div>
             </div>

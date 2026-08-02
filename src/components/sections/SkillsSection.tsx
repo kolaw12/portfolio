@@ -14,14 +14,14 @@ const TIER_DOTS: Record<Tier, number> = {
 
 const SKILL_CATEGORIES: { title: string; skills: { name: string; tier: Tier }[] }[] = [
     {
-        title: "AI & Machine Learning",
+        title: "Machine Learning",
         skills: [
             { name: "Python", tier: "Core" },
             { name: "TensorFlow / PyTorch", tier: "Proficient" },
-            { name: "LLM Fine-tuning", tier: "Core" },
+            { name: "MLOps / Model Serving", tier: "Core" },
             { name: "NLP / NLU", tier: "Core" },
             { name: "Computer Vision", tier: "Proficient" },
-            { name: "Prompt Engineering", tier: "Core" },
+            { name: "Feature Engineering", tier: "Core" },
         ],
     },
     {

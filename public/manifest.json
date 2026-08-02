@@ -1,11 +1,11 @@
 {
     "name": "MK Portfolio - Moses Kolawole",
     "short_name": "MK Portfolio",
-    "description": "AI Engineer Portfolio - Moses Kolawole",
+    "description": "ML Engineer Portfolio - Moses Kolawole",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#050505",
-    "theme_color": "#050505",
+    "background_color": "#121212",
+    "theme_color": "#121212",
     "orientation": "portrait",
     "icons": [
         {
