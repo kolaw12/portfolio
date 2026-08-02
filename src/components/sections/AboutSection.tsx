@@ -13,8 +13,8 @@ const STATS = [
 
 const HIGHLIGHTS = [
     {
-        title: "Machine Learning",
-        description: "Deep expertise in model training, NLP, computer vision, and building production ML pipelines.",
+        title: "Computer Vision",
+        description: "Deep expertise in image and video model training, object detection, segmentation, and building production CV pipelines.",
     },
     {
         title: "Full-Stack Development",
@@ -74,12 +74,12 @@ export function AboutSection() {
                                 marginBottom: 24,
                             }}
                         >
-                            I&apos;m an ML Engineer dedicated to building machine learning systems that
-                            bridge the gap between research and real-world production.
+                            I&apos;m an ML Engineer specializing in computer vision, dedicated to building
+                            machine learning systems that bridge the gap between research and real-world production.
                         </p>
                         <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, marginBottom: 24, maxWidth: 520 }}>
-                            My focus is on model training, deployment, and robust MLOps pipelines
-                            that deliver measurable value. Moses Kolawole.
+                            My focus is on image and video model training, deployment, and robust MLOps
+                            pipelines that deliver measurable value. Moses Kolawole.
                         </p>
                         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
                             {["Python", "TypeScript", "PyTorch", "Next.js", "Docker"].map(tech => (

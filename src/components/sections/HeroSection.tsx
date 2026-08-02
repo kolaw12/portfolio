@@ -81,7 +81,7 @@ export function HeroSection() {
 
                     {/* Subtitle */}
                     <Typewriter
-                        text="ML Engineer crafting production-grade machine learning pipelines, model training systems, and MLOps infrastructure that ships, scales, and survives."
+                        text="ML Engineer specializing in computer vision — crafting production-grade image and video intelligence systems, model training pipelines, and MLOps infrastructure that ships, scales, and survives."
                         as="p"
                         delay={1.2}
                         speed={0.03}

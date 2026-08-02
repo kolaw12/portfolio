@@ -2,6 +2,7 @@
 
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AnimatedText } from "@/components/motion/AnimatedText";
+import { Counter } from "@/components/ui/Counter";
 import { Briefcase, Calendar } from "lucide-react";
 
 const EXPERIENCES = [
@@ -57,13 +58,13 @@ const EXPERIENCES = [
     },
 ];
 
-const AT_A_GLANCE = [
-    { label: "Career started", value: "2021" },
-    { label: "Current role", value: "AI Fellow — NUPAT AI Fellowship" },
-    { label: "Applications shipped", value: "15+" },
-    { label: "Repositories", value: "45" },
-    { label: "Core stack", value: "Next.js, Python, PyTorch, Scikit-learn, MLOps" },
+const CAREER_STATS = [
+    { number: "2021", label: "Career Started" },
+    { number: "15+", label: "Apps Shipped" },
+    { number: "45", label: "Repositories" },
 ];
+
+const CORE_STACK = ["Python", "PyTorch", "OpenCV", "Next.js", "MLOps"];
 
 export function ExperienceSection() {
     return (
@@ -92,33 +93,95 @@ export function ExperienceSection() {
                             }}
                         />
                         <ScrollReveal delay={0.2}>
-                            <p style={{ color: "var(--color-text-secondary)", marginBottom: 40, lineHeight: 1.7 }}>
-                                A chronological log of my evolution as an engineer. From university research
-                                to building production ML systems, each step has been a milestone in
-                                bridging complexity with usability.
+                            <p
+                                style={{
+                                    fontFamily: "var(--font-display)",
+                                    fontSize: "var(--text-xl)",
+                                    fontStyle: "italic",
+                                    fontWeight: 400,
+                                    color: "var(--color-text-primary)",
+                                    lineHeight: 1.5,
+                                    marginBottom: 16,
+                                }}
+                            >
+                                A chronological log of my evolution as an engineer.
+                            </p>
+                            <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.7, maxWidth: 440 }}>
+                                From university research to building production ML systems,
+                                each step has been a milestone in bridging complexity with usability.
                             </p>
                         </ScrollReveal>
 
-                        {/* At a glance — plain stat list */}
-                        <div>
-                            {AT_A_GLANCE.map((item) => (
-                                <div
-                                    key={item.label}
+                        {/* Current role badge */}
+                        <ScrollReveal delay={0.25}>
+                            <div
+                                style={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 8,
+                                    padding: "6px 16px",
+                                    borderRadius: "var(--radius-full)",
+                                    border: "1px solid var(--color-border)",
+                                    fontSize: "var(--text-sm)",
+                                    color: "var(--color-text-secondary)",
+                                    margin: "28px 0 40px",
+                                }}
+                            >
+                                <span
                                     style={{
-                                        display: "flex",
-                                        justifyContent: "space-between",
-                                        gap: 16,
-                                        padding: "14px 0",
-                                        borderTop: "1px solid var(--color-border)",
-                                        fontSize: "var(--text-sm)",
+                                        width: 6,
+                                        height: 6,
+                                        borderRadius: "50%",
+                                        background: "var(--color-accent-primary)",
                                     }}
-                                >
-                                    <span style={{ color: "var(--color-text-secondary)" }}>{item.label}</span>
-                                    <span style={{ color: "var(--color-text-primary)", fontWeight: 500, textAlign: "right" }}>{item.value}</span>
-                                </div>
-                            ))}
-                            <div style={{ borderTop: "1px solid var(--color-border)" }} />
-                        </div>
+                                />
+                                <span>Currently: AI Fellow — NUPAT AI Fellowship</span>
+                            </div>
+                        </ScrollReveal>
+
+                        {/* Career stats */}
+                        <ScrollReveal delay={0.3}>
+                            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, marginBottom: 40 }}>
+                                {CAREER_STATS.map((stat) => (
+                                    <div key={stat.label} style={{ borderTop: "1px solid var(--color-border-strong)", paddingTop: 12 }}>
+                                        <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-3xl)", fontWeight: 500, color: "var(--color-text-primary)" }}>
+                                            <Counter value={stat.number} />
+                                        </div>
+                                        <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)", marginTop: 4 }}>{stat.label}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </ScrollReveal>
+
+                        {/* Core stack */}
+                        <ScrollReveal delay={0.35}>
+                            <div
+                                style={{
+                                    fontSize: "var(--text-xs)",
+                                    color: "var(--color-text-muted)",
+                                    textTransform: "uppercase",
+                                    letterSpacing: "0.08em",
+                                    marginBottom: 12,
+                                }}
+                            >
+                                Core Stack
+                            </div>
+                            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                                {CORE_STACK.map((tech) => (
+                                    <span
+                                        key={tech}
+                                        style={{
+                                            color: "var(--color-text-secondary)",
+                                            padding: "4px 0",
+                                            fontSize: "var(--text-xs)",
+                                            borderBottom: "1px solid var(--color-border-strong)",
+                                        }}
+                                    >
+                                        {tech}
+                                    </span>
+                                ))}
+                            </div>
+                        </ScrollReveal>
                     </div>
 
                     {/* Timeline */}

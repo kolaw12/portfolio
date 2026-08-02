@@ -11,19 +11,19 @@ import { Toaster } from "sonner";
 export const metadata: Metadata = {
     title: "Moses Kolawole | ML Engineer Portfolio",
     description:
-        "Portfolio of Moses Kolawole — ML Engineer specializing in building and shipping production machine learning systems. View projects, skills, and get in touch.",
-    keywords: ["ML Engineer", "Machine Learning", "MLOps", "Portfolio", "Moses Kolawole", "MK"],
+        "Portfolio of Moses Kolawole — ML Engineer specializing in computer vision, building and shipping production machine learning systems. View projects, skills, and get in touch.",
+    keywords: ["ML Engineer", "Computer Vision", "Machine Learning", "MLOps", "Portfolio", "Moses Kolawole", "MK"],
     authors: [{ name: "Moses Kolawole" }],
     openGraph: {
         title: "Moses Kolawole | ML Engineer",
-        description: "Building machine learning systems that ship, scale, and survive.",
+        description: "ML Engineer specializing in computer vision — building systems that ship, scale, and survive.",
         type: "website",
         locale: "en_US",
     },
     twitter: {
         card: "summary_large_image",
         title: "Moses Kolawole | ML Engineer",
-        description: "Building machine learning systems that ship, scale, and survive.",
+        description: "ML Engineer specializing in computer vision — building systems that ship, scale, and survive.",
     },
     robots: { index: true, follow: true },
 };

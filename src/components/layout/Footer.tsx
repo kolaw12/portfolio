@@ -10,7 +10,7 @@ const SOCIAL_LINKS = [
 ];
 
 const MARQUEE_TEXT =
-    "ML Engineer • Machine Learning • MLOps • Full-Stack • Deep Learning • NLP • Computer Vision • Model Deployment • ";
+    "ML Engineer • Computer Vision • Object Detection • Image Segmentation • MLOps • Deep Learning • Model Deployment • Full-Stack • ";
 
 export function Footer() {
     return (
