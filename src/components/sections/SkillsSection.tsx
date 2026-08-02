@@ -72,7 +72,7 @@ export function SkillsSection() {
         <section id="skills" className="section">
             <div className="section-container">
                 <ScrollReveal>
-                    <span className="section-label">{"// Skills"}</span>
+                    <span className="section-label">03 — Skills</span>
                 </ScrollReveal>
 
                 <AnimatedText
@@ -81,7 +81,7 @@ export function SkillsSection() {
                     style={{
                         fontFamily: "var(--font-display)",
                         fontSize: "var(--text-4xl)",
-                        fontWeight: 700,
+                        fontWeight: 600,
                         letterSpacing: "-0.03em",
                         lineHeight: 1.1,
                         marginBottom: 16,
@@ -103,7 +103,7 @@ export function SkillsSection() {
                             marginBottom: 40,
                             fontSize: "var(--text-xs)",
                             color: "var(--color-text-muted)",
-                            fontFamily: "var(--font-mono)",
+                            fontFamily: "var(--font-body)",
                         }}
                     >
                         <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>

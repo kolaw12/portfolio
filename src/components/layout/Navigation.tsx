@@ -45,16 +45,13 @@ export function Navigation() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    backdropFilter: scrolled ? "blur(20px)" : "none",
-                    WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
                     background: scrolled
-                        ? "var(--color-glass-strong)"
+                        ? "var(--color-bg-elevated)"
                         : "transparent",
                     borderBottom: scrolled
                         ? "1px solid var(--color-border)"
                         : "1px solid transparent",
-                    transition:
-                        "background 300ms, border-color 300ms, backdrop-filter 300ms",
+                    transition: "background 300ms, border-color 300ms",
                 }}
             >
                 <div
@@ -134,10 +131,9 @@ export function Navigation() {
                                 height: 40,
                                 border: "1px solid var(--color-border)",
                                 borderRadius: "var(--radius-md)",
-                                background: "var(--color-glass)",
+                                background: "var(--color-bg-card)",
                                 cursor: "pointer",
                                 color: "var(--color-text-primary)",
-                                backdropFilter: "blur(10px)",
                             }}
                         >
                             {mobileOpen ? <X size={20} /> : <Menu size={20} />}

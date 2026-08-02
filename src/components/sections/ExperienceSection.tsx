@@ -57,14 +57,12 @@ const EXPERIENCES = [
     },
 ];
 
-import { Terminal } from "@/components/ui/Terminal";
-
-const SYSTEM_LOG = [
-    { label: "INIT", value: "Career sequence started 2021" },
-    { label: "ACTIVE", value: "NUPAT AI Fellowship — Advancing Agentic AI", color: "var(--color-accent-primary)" },
-    { label: "DEPLOY", value: "15+ Production applications live" },
-    { label: "SOURCE", value: "45 Repositories available on GitHub" },
-    { label: "STACK", value: "Next.js, Python, PyTorch, LLMs, MLOps", color: "var(--color-accent-secondary)" },
+const AT_A_GLANCE = [
+    { label: "Career started", value: "2021" },
+    { label: "Current role", value: "AI Fellow — NUPAT AI Fellowship" },
+    { label: "Applications shipped", value: "15+" },
+    { label: "Repositories", value: "45" },
+    { label: "Core stack", value: "Next.js, Python, PyTorch, LLMs, MLOps" },
 ];
 
 export function ExperienceSection() {
@@ -76,7 +74,7 @@ export function ExperienceSection() {
         >
             <div className="section-container">
                 <ScrollReveal>
-                    <span className="section-label">{"// Experience"}</span>
+                    <span className="section-label">04 — Experience</span>
                 </ScrollReveal>
 
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: 64, alignItems: "start" }} className="experience-layout">
@@ -87,21 +85,40 @@ export function ExperienceSection() {
                             style={{
                                 fontFamily: "var(--font-display)",
                                 fontSize: "var(--text-4xl)",
-                                fontWeight: 700,
-                                letterSpacing: "-0.03em",
+                                fontWeight: 600,
+                                letterSpacing: "-0.02em",
                                 lineHeight: 1.1,
                                 marginBottom: 32,
                             }}
                         />
                         <ScrollReveal delay={0.2}>
                             <p style={{ color: "var(--color-text-secondary)", marginBottom: 40, lineHeight: 1.7 }}>
-                                A chronological log of my evolution as an engineer. From university research 
-                                to building production AI agents, each step has been a milestone in 
+                                A chronological log of my evolution as an engineer. From university research
+                                to building production AI agents, each step has been a milestone in
                                 bridging complexity with usability.
                             </p>
                         </ScrollReveal>
 
-                        <Terminal commands={SYSTEM_LOG} />
+                        {/* At a glance — plain stat list */}
+                        <div>
+                            {AT_A_GLANCE.map((item) => (
+                                <div
+                                    key={item.label}
+                                    style={{
+                                        display: "flex",
+                                        justifyContent: "space-between",
+                                        gap: 16,
+                                        padding: "14px 0",
+                                        borderTop: "1px solid var(--color-border)",
+                                        fontSize: "var(--text-sm)",
+                                    }}
+                                >
+                                    <span style={{ color: "var(--color-text-secondary)" }}>{item.label}</span>
+                                    <span style={{ color: "var(--color-text-primary)", fontWeight: 500, textAlign: "right" }}>{item.value}</span>
+                                </div>
+                            ))}
+                            <div style={{ borderTop: "1px solid var(--color-border)" }} />
+                        </div>
                     </div>
 
                     {/* Timeline */}
@@ -114,9 +131,8 @@ export function ExperienceSection() {
                             left: 7,
                             top: 0,
                             bottom: 0,
-                            width: 2,
-                            background:
-                                "linear-gradient(180deg, var(--color-accent-primary), var(--color-accent-secondary), transparent)",
+                            width: 1,
+                            background: "var(--color-border-strong)",
                         }}
                     />
 
@@ -134,12 +150,11 @@ export function ExperienceSection() {
                                         position: "absolute",
                                         left: -29,
                                         top: 6,
-                                        width: 16,
-                                        height: 16,
+                                        width: 14,
+                                        height: 14,
                                         borderRadius: "50%",
-                                        background: "var(--color-bg-base)",
-                                        border: "3px solid var(--color-accent-primary)",
-                                        boxShadow: "0 0 12px rgba(var(--accent-rgb), 0.4)",
+                                        background: "var(--color-bg-elevated)",
+                                        border: "2px solid var(--color-accent-primary)",
                                     }}
                                 />
 
@@ -193,7 +208,6 @@ export function ExperienceSection() {
                                                     alignItems: "center",
                                                     gap: 6,
                                                     fontSize: "var(--text-xs)",
-                                                    fontFamily: "var(--font-mono)",
                                                     color: "var(--color-text-muted)",
                                                     padding: "4px 12px",
                                                     borderRadius: "var(--radius-full)",
@@ -207,7 +221,6 @@ export function ExperienceSection() {
                                                 <span
                                                     style={{
                                                         fontSize: "var(--text-xs)",
-                                                        fontFamily: "var(--font-mono)",
                                                         color: "var(--color-accent-primary)",
                                                         padding: "4px 10px",
                                                         borderRadius: "var(--radius-full)",

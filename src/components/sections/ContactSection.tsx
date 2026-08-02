@@ -54,7 +54,7 @@ export function ContactSection() {
         <section id="contact" className="section">
             <div className="section-container">
                 <ScrollReveal>
-                    <span className="section-label">{"// Contact"}</span>
+                    <span className="section-label">05 — Contact</span>
                 </ScrollReveal>
 
                 <AnimatedText
@@ -63,8 +63,8 @@ export function ContactSection() {
                     style={{
                         fontFamily: "var(--font-display)",
                         fontSize: "var(--text-4xl)",
-                        fontWeight: 700,
-                        letterSpacing: "-0.03em",
+                        fontWeight: 600,
+                        letterSpacing: "-0.02em",
                         lineHeight: 1.1,
                         marginBottom: 16,
                     }}
@@ -102,7 +102,8 @@ export function ContactSection() {
                                         width: 48,
                                         height: 48,
                                         borderRadius: "var(--radius-md)",
-                                        background: "var(--color-accent-glow)",
+                                        background: "var(--color-bg-overlay)",
+                                        border: "1px solid var(--color-border)",
                                         display: "flex",
                                         alignItems: "center",
                                         justifyContent: "center",
@@ -152,7 +153,8 @@ export function ContactSection() {
                                         width: 48,
                                         height: 48,
                                         borderRadius: "var(--radius-md)",
-                                        background: "var(--color-accent-glow)",
+                                        background: "var(--color-bg-overlay)",
+                                        border: "1px solid var(--color-border)",
                                         display: "flex",
                                         alignItems: "center",
                                         justifyContent: "center",
@@ -194,10 +196,17 @@ export function ContactSection() {
                                     display: "flex",
                                     alignItems: "center",
                                     gap: 12,
-                                    borderColor: "rgba(var(--accent-rgb), 0.2)",
                                 }}
                             >
-                                <div className="glow-dot" />
+                                <span
+                                    style={{
+                                        width: 8,
+                                        height: 8,
+                                        borderRadius: "50%",
+                                        background: "var(--color-accent-primary)",
+                                        flexShrink: 0,
+                                    }}
+                                />
                                 <div>
                                     <div
                                         style={{
@@ -346,11 +355,10 @@ const inputStyle: React.CSSProperties = {
     padding: "12px 16px",
     borderRadius: "var(--radius-md)",
     border: "1px solid var(--color-border)",
-    background: "var(--color-glass)",
+    background: "var(--color-bg-card)",
     color: "var(--color-text-primary)",
     fontFamily: "var(--font-body)",
     fontSize: "var(--text-base)",
     outline: "none",
     transition: "border-color var(--transition-base)",
-    backdropFilter: "blur(10px)",
 };

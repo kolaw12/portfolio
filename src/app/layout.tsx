@@ -3,13 +3,9 @@ import "./globals.css";
 import { ThemeScript } from "@/components/theme/ThemeScript";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
-import { CursorGlow } from "@/components/ui/CursorGlow";
 import { NoiseOverlay } from "@/components/ui/NoiseOverlay";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { AIAgent } from "@/components/ui/AIAgent";
 import { ParallaxBackground } from "@/components/ui/ParallaxBackground";
-import { IntroPreloader } from "@/components/ui/IntroPreloader";
-import { ParticleField } from "@/components/ui/ParticleField";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
@@ -42,7 +38,7 @@ export default function RootLayout({
             <head>
                 <ThemeScript />
                 <link rel="manifest" href="/manifest.json" />
-                <meta name="theme-color" content="#050505" />
+                <meta name="theme-color" content="#121212" />
                 <link rel="icon" href="/favicon.ico" />
             </head>
             <body suppressHydrationWarning>
@@ -51,12 +47,8 @@ export default function RootLayout({
                 </a>
                 <ScrollProgress />
                 <NoiseOverlay />
-                <CursorGlow />
                 <Navigation />
-                <AIAgent />
                 <ParallaxBackground />
-                <IntroPreloader />
-                <ParticleField />
                 <main id="main-content">{children}</main>
                 <Footer />
                 <Toaster

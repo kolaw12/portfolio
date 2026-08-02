@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AnimatedText } from "@/components/motion/AnimatedText";
-import { TiltCard } from "@/components/motion/TiltCard";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Github, Bot, BrainCircuit, Cpu, MessageSquare, Globe, ShoppingBag, Activity, GraduationCap } from "lucide-react";
 
@@ -18,7 +17,6 @@ const PROJECTS = [
         categories: ["LLM"],
         tags: ["FastAPI", "React", "LLM", "TTS", "OCR"],
         icon: BrainCircuit,
-        gradient: "linear-gradient(135deg, #00FF88, #059669)",
         href: "https://github.com/kolaw12/studymate-ai.git",
         github: "https://github.com/kolaw12/studymate-ai.git",
         image: "/images/studymate.png",
@@ -31,7 +29,6 @@ const PROJECTS = [
         categories: ["Full-Stack"],
         tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
         icon: Globe,
-        gradient: "linear-gradient(135deg, #1E3A8A, #3B82F6)",
         href: "https://metroscape1.vercel.app/",
         github: "https://github.com/kolaw12",
         image: "/images/macro-estates.png",
@@ -44,7 +41,6 @@ const PROJECTS = [
         categories: ["Full-Stack"],
         tags: ["Next.js", "React", "Framer Motion", "GSAP"],
         icon: Activity,
-        gradient: "linear-gradient(135deg, #B45309, #F59E0B)",
         href: "https://elyse-residence-kohl.vercel.app/",
         github: "https://github.com/kolaw12",
         image: "/images/elyse-residence.png",
@@ -57,7 +53,6 @@ const PROJECTS = [
         categories: ["Full-Stack"],
         tags: ["Next.js", "Tailwind CSS", "TypeScript", "Vercel"],
         icon: GraduationCap,
-        gradient: "linear-gradient(135deg, #1E3A8A, #FACC15)",
         href: "https://best-legacy.vercel.app/",
         github: "https://github.com/kolaw12/best-legacy-school.git",
         image: "/images/best-legacy.png",
@@ -70,7 +65,6 @@ const PROJECTS = [
         categories: ["AI/ML"],
         tags: ["Python", "RAG", "LLM", "Pinecone", "OpenAI"],
         icon: Bot,
-        gradient: "linear-gradient(135deg, #7C3AED, #4F46E5)",
         href: "https://github.com/kolaw12/ai-quiz-generator",
         github: "https://github.com/kolaw12/ai-quiz-generator",
         metrics: { label: "Retrieval", value: "98%" },
@@ -82,7 +76,6 @@ const PROJECTS = [
         categories: ["Full-Stack"],
         tags: ["React", "Bootstrap", "Vercel", "State Management"],
         icon: Activity,
-        gradient: "linear-gradient(135deg, #3B82F6, #F97316)",
         href: "https://health-care-virid.vercel.app/",
         github: "https://github.com/kolaw12/HealthCare.git",
         metrics: { label: "Uptime", value: "99.9%" },
@@ -94,7 +87,6 @@ const PROJECTS = [
         categories: ["AI/ML", "Automation"],
         tags: ["Python", "MLflow", "DVC", "Docker", "CI/CD"],
         icon: Cpu,
-        gradient: "linear-gradient(135deg, #059669, #10B981)",
         href: "https://github.com/kolaw12/MLops-end-end-project",
         github: "https://github.com/kolaw12/MLops-end-end-project",
         metrics: { label: "CI/CD", value: "Fully Auto" },
@@ -106,7 +98,6 @@ const PROJECTS = [
         categories: ["Full-Stack"],
         tags: ["Next.js", "Stripe", "Supabase", "Tailwind"],
         icon: ShoppingBag,
-        gradient: "linear-gradient(135deg, #F59E0B, #B45309)",
         href: "https://silkura.vercel.app",
         github: "https://github.com/kolaw12",
         image: "/images/silkura.png",
@@ -119,7 +110,6 @@ const PROJECTS = [
         categories: ["Full-Stack"],
         tags: ["Next.js", "React", "State Management", "Tailwind"],
         icon: ShoppingBag,
-        gradient: "linear-gradient(135deg, #EF4444, #F97316)",
         href: "https://aza-quest.vercel.app",
         github: "https://github.com/kolaw12",
         metrics: { label: "Sales", value: "Live" },
@@ -131,7 +121,6 @@ const PROJECTS = [
         categories: ["Full-Stack"],
         tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
         icon: MessageSquare,
-        gradient: "linear-gradient(135deg, #EC4899, #8B5CF6)",
         href: "https://dee-coutoure.vercel.app",
         github: "https://github.com/kolaw12",
         metrics: { label: "Design", value: "Premium" },
@@ -150,7 +139,7 @@ export function ProjectsSection() {
         <section id="projects" className="section" style={{ background: "var(--color-bg-elevated)" }}>
             <div className="section-container">
                 <ScrollReveal>
-                    <span className="section-label">{"// Projects"}</span>
+                    <span className="section-label">02 — Projects</span>
                 </ScrollReveal>
 
                 <AnimatedText
@@ -159,8 +148,8 @@ export function ProjectsSection() {
                     style={{
                         fontFamily: "var(--font-display)",
                         fontSize: "var(--text-4xl)",
-                        fontWeight: 700,
-                        letterSpacing: "-0.03em",
+                        fontWeight: 600,
+                        letterSpacing: "-0.02em",
                         lineHeight: 1.1,
                         marginBottom: 16,
                     }}
@@ -194,10 +183,7 @@ export function ProjectsSection() {
                                         activeFilter === cat
                                             ? "1px solid var(--color-accent-primary)"
                                             : "1px solid var(--color-border)",
-                                    background:
-                                        activeFilter === cat
-                                            ? "var(--color-accent-glow)"
-                                            : "transparent",
+                                    background: "transparent",
                                     color:
                                         activeFilter === cat
                                             ? "var(--color-accent-primary)"
@@ -230,200 +216,165 @@ export function ProjectsSection() {
                                 <motion.div
                                     key={project.title}
                                     layout
-                                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.95 }}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0 }}
                                     viewport={{ once: true }}
+                                    whileHover={{ y: -4 }}
                                     transition={{ duration: 0.3, delay: i * 0.05 }}
+                                    style={{
+                                        height: "100%",
+                                        display: "flex",
+                                        flexDirection: "column",
+                                        border: "1px solid var(--color-border)",
+                                        background: "var(--color-bg-card)",
+                                    }}
                                 >
-                                    <TiltCard
+                                    {/* Project header image or flat icon block */}
+                                    <div
                                         style={{
-                                            height: "100%",
+                                            height: 180,
+                                            background: "var(--color-bg-overlay)",
+                                            display: "flex",
+                                            alignItems: "center",
+                                            justifyContent: "center",
+                                            position: "relative",
+                                            overflow: "hidden",
+                                            borderBottom: "1px solid var(--color-border)",
+                                        }}
+                                    >
+                                        {/* Metrics label */}
+                                        {project.metrics && (
+                                            <div
+                                                style={{
+                                                    position: "absolute",
+                                                    top: 12,
+                                                    right: 12,
+                                                    padding: "4px 10px",
+                                                    background: "var(--color-bg-base)",
+                                                    border: "1px solid var(--color-border)",
+                                                    zIndex: 2,
+                                                    display: "flex",
+                                                    flexDirection: "column",
+                                                    alignItems: "flex-end",
+                                                }}
+                                            >
+                                                <span style={{ fontSize: "8px", textTransform: "uppercase", color: "var(--color-text-muted)", letterSpacing: "0.05em" }}>{project.metrics.label}</span>
+                                                <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--color-accent-primary)" }}>{project.metrics.value}</span>
+                                            </div>
+                                        )}
+
+                                        {project.image ? (
+                                            <Image
+                                                src={project.image}
+                                                alt={project.title}
+                                                fill
+                                                sizes="(max-width: 768px) 100vw, 340px"
+                                                style={{ objectFit: "cover" }}
+                                            />
+                                        ) : (
+                                            <Icon size={40} style={{ color: "var(--color-text-muted)" }} />
+                                        )}
+                                    </div>
+
+                                    {/* Content */}
+                                    <div
+                                        style={{
+                                            padding: 24,
+                                            flex: 1,
                                             display: "flex",
                                             flexDirection: "column",
                                         }}
-                                        tiltDeg={6}
                                     >
-                                        {/* Project header image or gradient */}
-                                        <div
+                                        <h3
                                             style={{
-                                                height: 180,
-                                                background: project.image ? "none" : project.gradient,
-                                                display: "flex",
-                                                alignItems: "center",
-                                                justifyContent: "center",
-                                                position: "relative",
-                                                overflow: "hidden",
+                                                fontFamily: "var(--font-display)",
+                                                fontSize: "var(--text-xl)",
+                                                fontWeight: 600,
+                                                marginBottom: 8,
+                                                letterSpacing: "-0.01em",
                                             }}
                                         >
-                                            {/* Metrics Badge */}
-                                            {project.metrics && (
-                                                <div
+                                            {project.title}
+                                        </h3>
+                                        <p
+                                            style={{
+                                                fontSize: "var(--text-sm)",
+                                                color: "var(--color-text-secondary)",
+                                                lineHeight: 1.6,
+                                                flex: 1,
+                                            }}
+                                        >
+                                            {project.description}
+                                        </p>
+
+                                        {/* Tags */}
+                                        <div
+                                            style={{
+                                                display: "flex",
+                                                flexWrap: "wrap",
+                                                gap: 6,
+                                                margin: "16px 0",
+                                            }}
+                                        >
+                                            {project.tags.map((tag) => (
+                                                <span
+                                                    key={tag}
                                                     style={{
-                                                        position: "absolute",
-                                                        top: 12,
-                                                        right: 12,
+                                                        fontSize: "11px",
                                                         padding: "4px 10px",
-                                                        borderRadius: "var(--radius-sm)",
-                                                        background: "rgba(0,0,0,0.6)",
-                                                        backdropFilter: "blur(4px)",
-                                                        border: "1px solid rgba(255,255,255,0.1)",
-                                                        boxShadow: "0 0 15px rgba(var(--accent-rgb), 0.35)",
-                                                        zIndex: 2,
-                                                        display: "flex",
-                                                        flexDirection: "column",
-                                                        alignItems: "flex-end",
+                                                        border: "1px solid var(--color-border)",
+                                                        color: "var(--color-text-secondary)",
                                                     }}
                                                 >
-                                                    <span style={{ fontSize: "8px", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", letterSpacing: "0.05em" }}>{project.metrics.label}</span>
-                                                    <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--color-accent-primary)" }}>{project.metrics.value}</span>
-                                                </div>
-                                            )}
-
-                                            {project.image ? (
-                                                <Image
-                                                    src={project.image}
-                                                    alt={project.title}
-                                                    fill
-                                                    sizes="(max-width: 768px) 100vw, 340px"
-                                                    style={{
-                                                        objectFit: "cover",
-                                                        transition: "transform 0.5s ease",
-                                                    }}
-                                                    className="project-card-image"
-                                                />
-                                            ) : (
-                                                <Icon
-                                                    size={48}
-                                                    style={{ color: "rgba(255,255,255,0.9)", zIndex: 1 }}
-                                                />
-                                            )}
-
-                                            {/* Overlay gradient for text readability and glass effect */}
-                                            <div
-                                                style={{
-                                                    position: "absolute",
-                                                    inset: 0,
-                                                    background: "linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 60%)",
-                                                    zIndex: 1,
-                                                }}
-                                            />
-
-                                            {/* Overlay grid pattern */}
-                                            <div
-                                                style={{
-                                                    position: "absolute",
-                                                    inset: 0,
-                                                    backgroundImage:
-                                                        "radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px)",
-                                                    backgroundSize: "20px 20px",
-                                                    zIndex: 1,
-                                                }}
-                                            />
+                                                    {tag}
+                                                </span>
+                                            ))}
                                         </div>
 
-                                        {/* Content */}
+                                        {/* Links */}
                                         <div
                                             style={{
-                                                padding: 24,
-                                                flex: 1,
                                                 display: "flex",
-                                                flexDirection: "column",
+                                                gap: 12,
+                                                paddingTop: 12,
+                                                borderTop: "1px solid var(--color-border)",
                                             }}
                                         >
-                                            <h3
+                                            <a
+                                                href={project.github}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="link-hover-accent"
                                                 style={{
-                                                    fontFamily: "var(--font-display)",
-                                                    fontSize: "var(--text-xl)",
-                                                    fontWeight: 600,
-                                                    marginBottom: 8,
-                                                    letterSpacing: "-0.01em",
-                                                }}
-                                            >
-                                                {project.title}
-                                            </h3>
-                                            <p
-                                                style={{
+                                                    display: "flex",
+                                                    alignItems: "center",
+                                                    gap: 6,
                                                     fontSize: "var(--text-sm)",
                                                     color: "var(--color-text-secondary)",
-                                                    lineHeight: 1.6,
-                                                    flex: 1,
+                                                    textDecoration: "none",
                                                 }}
                                             >
-                                                {project.description}
-                                            </p>
-
-                                            {/* Tags */}
-                                            <div
+                                                <Github size={16} /> Source
+                                            </a>
+                                            <a
+                                                href={project.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="link-hover-accent"
                                                 style={{
                                                     display: "flex",
-                                                    flexWrap: "wrap",
+                                                    alignItems: "center",
                                                     gap: 6,
-                                                    margin: "16px 0",
+                                                    fontSize: "var(--text-sm)",
+                                                    color: "var(--color-text-secondary)",
+                                                    textDecoration: "none",
                                                 }}
                                             >
-                                                {project.tags.map((tag) => (
-                                                    <span
-                                                        key={tag}
-                                                        style={{
-                                                            fontSize: "11px",
-                                                            padding: "4px 10px",
-                                                            borderRadius: "var(--radius-full)",
-                                                            background: "var(--color-surface-hover)",
-                                                            border: "1px solid var(--color-border)",
-                                                            color: "var(--color-text-secondary)",
-                                                            fontFamily: "var(--font-mono)",
-                                                        }}
-                                                    >
-                                                        {tag}
-                                                    </span>
-                                                ))}
-                                            </div>
-
-                                            {/* Links */}
-                                            <div
-                                                style={{
-                                                    display: "flex",
-                                                    gap: 12,
-                                                    paddingTop: 12,
-                                                    borderTop: "1px solid var(--color-border)",
-                                                }}
-                                            >
-                                                <a
-                                                    href={project.github}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="link-hover-accent"
-                                                    style={{
-                                                        display: "flex",
-                                                        alignItems: "center",
-                                                        gap: 6,
-                                                        fontSize: "var(--text-sm)",
-                                                        color: "var(--color-text-secondary)",
-                                                        textDecoration: "none",
-                                                    }}
-                                                >
-                                                    <Github size={16} /> Source
-                                                </a>
-                                                <a
-                                                    href={project.href}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="link-hover-accent"
-                                                    style={{
-                                                        display: "flex",
-                                                        alignItems: "center",
-                                                        gap: 6,
-                                                        fontSize: "var(--text-sm)",
-                                                        color: "var(--color-text-secondary)",
-                                                        textDecoration: "none",
-                                                    }}
-                                                >
-                                                    <ExternalLink size={16} /> Demo
-                                                </a>
-                                            </div>
+                                                <ExternalLink size={16} /> Demo
+                                            </a>
                                         </div>
-                                    </TiltCard>
+                                    </div>
                                 </motion.div>
                             );
                         })}

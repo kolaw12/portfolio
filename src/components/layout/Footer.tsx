@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Twitter, Mail, Heart } from "lucide-react";
+import { Github, Linkedin, Twitter, Mail } from "lucide-react";
 
 const SOCIAL_LINKS = [
     { icon: Github, label: "GitHub", href: "https://github.com/kolaw12" },
@@ -132,7 +132,6 @@ export function Footer() {
                         display: "flex",
                         alignItems: "center",
                         gap: 4,
-                        fontFamily: "var(--font-mono)",
                     }}
                 >
                     © {new Date().getFullYear()} Moses Kolawole — Boanerges codes

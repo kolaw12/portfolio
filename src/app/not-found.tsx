@@ -17,12 +17,10 @@ export default function NotFound() {
                 style={{
                     fontFamily: "var(--font-display)",
                     fontSize: "clamp(6rem, 15vw, 12rem)",
-                    fontWeight: 700,
+                    fontWeight: 500,
+                    fontStyle: "italic",
                     lineHeight: 1,
-                    background: "linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary))",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
+                    color: "var(--color-text-primary)",
                     marginBottom: 16,
                 }}
             >

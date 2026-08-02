@@ -2,8 +2,6 @@
 
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AnimatedText } from "@/components/motion/AnimatedText";
-import { Code, Brain, Rocket, Users } from "lucide-react";
-import { motion } from "framer-motion";
 import { Counter } from "@/components/ui/Counter";
 
 const STATS = [
@@ -15,22 +13,18 @@ const STATS = [
 
 const HIGHLIGHTS = [
     {
-        icon: Brain,
         title: "AI & Machine Learning",
         description: "Deep expertise in LLMs, NLP, computer vision, and building production ML pipelines.",
     },
     {
-        icon: Code,
         title: "Full-Stack Development",
         description: "End-to-end development from Python backends to React frontends with modern tooling.",
     },
     {
-        icon: Rocket,
         title: "Production Engineering",
         description: "Systems that survive real-world traffic — rate limiting, error handling, and observability.",
     },
     {
-        icon: Users,
         title: "Team Collaboration",
         description: "Experienced in agile workflows, code reviews, and cross-functional communication.",
     },
@@ -38,10 +32,10 @@ const HIGHLIGHTS = [
 
 export function AboutSection() {
     return (
-        <section id="about" className="section" style={{ overflow: "hidden" }}>
+        <section id="about" className="section">
             <div className="section-container">
                 <ScrollReveal>
-                    <span className="section-label">{"// About Me"}</span>
+                    <span className="section-label">01 — About</span>
                 </ScrollReveal>
 
                 <AnimatedText
@@ -50,98 +44,115 @@ export function AboutSection() {
                     style={{
                         fontFamily: "var(--font-display)",
                         fontSize: "var(--text-4xl)",
-                        fontWeight: 700,
-                        letterSpacing: "-0.03em",
+                        fontWeight: 600,
+                        letterSpacing: "-0.02em",
                         lineHeight: 1.1,
-                        marginBottom: 48,
+                        marginBottom: 56,
                     }}
                 />
 
-                {/* Bento Grid */}
-                <div className="bento-grid">
-                    {/* Main Bio Cell — the one focal glow in this section */}
-                    <motion.div
-                        className="bento-cell bento-cell-2x2 glass-card gradient-border"
-                        whileHover={{ y: -4 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                    >
-                        <ScrollReveal>
-                            <h3 className="glow-text" style={{ marginBottom: 16, fontSize: "var(--text-xl)" }}>Moses Kolawole</h3>
-                            <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8 }}>
-                                I&apos;m an AI Engineer dedicated to building intelligent systems that
-                                bridge the gap between research and real-world production.
-                                My focus is on LLMs, Agentic workflows, and robust MLOps pipelines
-                                that deliver measurable value.
-                            </p>
-                            <div style={{ marginTop: 24, display: "flex", gap: 12, flexWrap: "wrap" }}>
-                                {["Python", "TypeScript", "PyTorch", "Next.js", "Docker"].map(tech => (
-                                    <span key={tech} className="tech-tag" style={{ background: "var(--color-bg-elevated)", padding: "4px 12px", borderRadius: 100, fontSize: "var(--text-xs)", border: "1px solid var(--color-border)" }}>
-                                        {tech}
-                                    </span>
-                                ))}
+                {/* Bio + Stats */}
+                <div
+                    style={{
+                        display: "grid",
+                        gridTemplateColumns: "1.4fr 1fr",
+                        gap: 64,
+                        marginBottom: 72,
+                        alignItems: "start",
+                    }}
+                    className="about-top-grid"
+                >
+                    <ScrollReveal>
+                        <p
+                            style={{
+                                fontFamily: "var(--font-display)",
+                                fontSize: "var(--text-2xl)",
+                                fontWeight: 400,
+                                fontStyle: "italic",
+                                lineHeight: 1.5,
+                                color: "var(--color-text-primary)",
+                                marginBottom: 24,
+                            }}
+                        >
+                            I&apos;m an AI Engineer dedicated to building intelligent systems that
+                            bridge the gap between research and real-world production.
+                        </p>
+                        <p style={{ color: "var(--color-text-secondary)", lineHeight: 1.8, marginBottom: 24, maxWidth: 520 }}>
+                            My focus is on LLMs, Agentic workflows, and robust MLOps pipelines
+                            that deliver measurable value. Moses Kolawole.
+                        </p>
+                        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                            {["Python", "TypeScript", "PyTorch", "Next.js", "Docker"].map(tech => (
+                                <span
+                                    key={tech}
+                                    style={{
+                                        color: "var(--color-text-secondary)",
+                                        padding: "4px 0",
+                                        fontSize: "var(--text-xs)",
+                                        borderBottom: "1px solid var(--color-border-strong)",
+                                    }}
+                                >
+                                    {tech}
+                                </span>
+                            ))}
+                        </div>
+                    </ScrollReveal>
+
+                    <ScrollReveal delay={0.1}>
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
+                            {STATS.map((stat) => (
+                                <div key={stat.label} style={{ borderTop: "1px solid var(--color-border-strong)", paddingTop: 12 }}>
+                                    <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-3xl)", fontWeight: 500, color: "var(--color-text-primary)" }}>
+                                        <Counter value={stat.number} />
+                                    </div>
+                                    <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)", marginTop: 4 }}>{stat.label}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </ScrollReveal>
+                </div>
+
+                {/* Highlights — editorial numbered list */}
+                <div>
+                    {HIGHLIGHTS.map((item, i) => (
+                        <ScrollReveal key={item.title} delay={i * 0.08}>
+                            <div
+                                style={{
+                                    display: "grid",
+                                    gridTemplateColumns: "60px 1fr 2fr",
+                                    gap: 24,
+                                    alignItems: "baseline",
+                                    padding: "24px 0",
+                                    borderTop: "1px solid var(--color-border)",
+                                }}
+                                className="about-highlight-row"
+                            >
+                                <span style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-lg)", color: "var(--color-text-muted)" }}>
+                                    {String(i + 1).padStart(2, "0")}
+                                </span>
+                                <h4 style={{ fontSize: "var(--text-base)", fontWeight: 600 }}>{item.title}</h4>
+                                <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>{item.description}</p>
                             </div>
                         </ScrollReveal>
-                    </motion.div>
-
-                    {/* Stats Cells */}
-                    {STATS.slice(0, 2).map((stat, i) => (
-                        <motion.div
-                            key={stat.label}
-                            className="bento-cell glass-card"
-                            style={{ textAlign: "center", display: "flex", flexDirection: "column", justifyContent: "center" }}
-                            whileHover={{ y: -4 }}
-                            transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                        >
-                            <ScrollReveal delay={i * 0.1}>
-                                <div className="glow-text" style={{ fontSize: "var(--text-3xl)", fontWeight: 700, color: "var(--color-accent-primary)" }}>
-                                    <Counter value={stat.number} />
-                                </div>
-                                <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)", marginTop: 4 }}>{stat.label}</div>
-                            </ScrollReveal>
-                        </motion.div>
                     ))}
-
-                    {/* Highlights */}
-                    {HIGHLIGHTS.map((item, i) => {
-                        const Icon = item.icon;
-                        return (
-                            <motion.div
-                                key={item.title}
-                                className="bento-cell glass-card"
-                                style={{ padding: 24 }}
-                                whileHover={{ y: -4 }}
-                                transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                            >
-                                <ScrollReveal delay={i * 0.1}>
-                                    <div style={{ width: 40, height: 40, borderRadius: 8, background: "var(--color-accent-glow)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16 }}>
-                                        <Icon size={20} style={{ color: "var(--color-accent-primary)" }} />
-                                    </div>
-                                    <h4 style={{ fontSize: "var(--text-sm)", fontWeight: 600, marginBottom: 8 }}>{item.title}</h4>
-                                    <p style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)", lineHeight: 1.5 }}>{item.description}</p>
-                                </ScrollReveal>
-                            </motion.div>
-                        );
-                    })}
-
-                    {/* Remaining Stats */}
-                    {STATS.slice(2).map((stat, i) => (
-                        <motion.div
-                            key={stat.label}
-                            className="bento-cell glass-card"
-                            style={{ textAlign: "center", display: "flex", flexDirection: "column", justifyContent: "center" }}
-                            whileHover={{ y: -4 }}
-                            transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                        >
-                            <ScrollReveal delay={i * 0.1}>
-                                <div className="glow-text" style={{ fontSize: "var(--text-3xl)", fontWeight: 700, color: "var(--color-accent-secondary)" }}>
-                                    <Counter value={stat.number} />
-                                </div>
-                                <div style={{ fontSize: "var(--text-xs)", color: "var(--color-text-secondary)", marginTop: 4 }}>{stat.label}</div>
-                            </ScrollReveal>
-                        </motion.div>
-                    ))}
+                    <div style={{ borderTop: "1px solid var(--color-border)" }} />
                 </div>
             </div>
+
+            <style jsx>{`
+                @media (max-width: 768px) {
+                    .about-top-grid {
+                        grid-template-columns: 1fr !important;
+                        gap: 40px !important;
+                    }
+                    .about-highlight-row {
+                        grid-template-columns: 40px 1fr !important;
+                    }
+                    .about-highlight-row p {
+                        grid-column: 1 / -1;
+                    }
+                }
+            `}</style>
         </section>
     );
 }
