@@ -181,7 +181,7 @@ export function ContactSection() {
                                             fontWeight: 500,
                                         }}
                                     >
-                                        Lagos , Nigeria 🇳🇬
+                                        Lagos, Nigeria 🇳🇬
                                     </span>
                                 </div>
                             </div>

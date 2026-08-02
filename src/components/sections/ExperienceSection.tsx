@@ -9,6 +9,7 @@ const EXPERIENCES = [
         role: "AI Fellow",
         company: "NUPAT AI Fellowship",
         period: "2025 - Present",
+        concurrent: true,
         description:
             "Intensive research and development fellowship focused on advanced AI architectures, agentic systems, and production-grade ML solutions.",
         highlights: [
@@ -21,6 +22,7 @@ const EXPERIENCES = [
         role: "AI Engineer",
         company: "FreeLance / Projects",
         period: "2023 - Present",
+        concurrent: true,
         description:
             "Building production-grade AI applications including LLM-powered study tools, document processors, and chatbot frameworks. Designing scalable ML pipelines and APIs.",
         highlights: [
@@ -184,21 +186,38 @@ export function ExperienceSection() {
                                                 {exp.company}
                                             </div>
                                         </div>
-                                        <div
-                                            style={{
-                                                display: "flex",
-                                                alignItems: "center",
-                                                gap: 6,
-                                                fontSize: "var(--text-xs)",
-                                                fontFamily: "var(--font-mono)",
-                                                color: "var(--color-text-muted)",
-                                                padding: "4px 12px",
-                                                borderRadius: "var(--radius-full)",
-                                                border: "1px solid var(--color-border)",
-                                            }}
-                                        >
-                                            <Calendar size={12} />
-                                            {exp.period}
+                                        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                                            <div
+                                                style={{
+                                                    display: "flex",
+                                                    alignItems: "center",
+                                                    gap: 6,
+                                                    fontSize: "var(--text-xs)",
+                                                    fontFamily: "var(--font-mono)",
+                                                    color: "var(--color-text-muted)",
+                                                    padding: "4px 12px",
+                                                    borderRadius: "var(--radius-full)",
+                                                    border: "1px solid var(--color-border)",
+                                                }}
+                                            >
+                                                <Calendar size={12} />
+                                                {exp.period}
+                                            </div>
+                                            {exp.concurrent && (
+                                                <span
+                                                    style={{
+                                                        fontSize: "var(--text-xs)",
+                                                        fontFamily: "var(--font-mono)",
+                                                        color: "var(--color-accent-primary)",
+                                                        padding: "4px 10px",
+                                                        borderRadius: "var(--radius-full)",
+                                                        border: "1px solid var(--color-border)",
+                                                    }}
+                                                    title="Overlaps with another concurrent role"
+                                                >
+                                                    Concurrent
+                                                </span>
+                                            )}
                                         </div>
                                     </div>
 

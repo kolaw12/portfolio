@@ -4,7 +4,7 @@ import { Github, Linkedin, Twitter, Mail, Heart } from "lucide-react";
 
 const SOCIAL_LINKS = [
     { icon: Github, label: "GitHub", href: "https://github.com/kolaw12" },
-    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jesutofunmi-kolawole-321696229 " },
+    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jesutofunmi-kolawole-321696229" },
     { icon: Twitter, label: "Twitter", href: "https://x.com/Boanerges50" },
     { icon: Mail, label: "Email", href: "mailto:kolawolemoses50@gmail.com" },
 ];
@@ -91,6 +91,7 @@ export function Footer() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={social.label}
+                                className="icon-btn"
                                 style={{
                                     display: "flex",
                                     alignItems: "center",
@@ -101,18 +102,6 @@ export function Footer() {
                                     border: "1px solid var(--color-border)",
                                     color: "var(--color-text-secondary)",
                                     textDecoration: "none",
-                                    transition:
-                                        "border-color var(--transition-base), color var(--transition-base), transform var(--transition-spring)",
-                                }}
-                                onMouseEnter={(e) => {
-                                    e.currentTarget.style.borderColor = "var(--color-accent-primary)";
-                                    e.currentTarget.style.color = "var(--color-accent-primary)";
-                                    e.currentTarget.style.transform = "scale(1.1)";
-                                }}
-                                onMouseLeave={(e) => {
-                                    e.currentTarget.style.borderColor = "var(--color-border)";
-                                    e.currentTarget.style.color = "var(--color-text-secondary)";
-                                    e.currentTarget.style.transform = "scale(1)";
                                 }}
                             >
                                 <Icon size={20} />

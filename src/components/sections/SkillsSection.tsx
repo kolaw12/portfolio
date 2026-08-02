@@ -4,41 +4,68 @@ import { motion } from "framer-motion";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AnimatedText } from "@/components/motion/AnimatedText";
 
-const SKILL_CATEGORIES = [
+type Tier = "Core" | "Proficient" | "Familiar";
+
+const TIER_DOTS: Record<Tier, number> = {
+    Core: 3,
+    Proficient: 2,
+    Familiar: 1,
+};
+
+const SKILL_CATEGORIES: { title: string; skills: { name: string; tier: Tier }[] }[] = [
     {
         title: "AI & Machine Learning",
         skills: [
-            { name: "Python", level: 95 },
-            { name: "TensorFlow / PyTorch", level: 85 },
-            { name: "LLM Fine-tuning", level: 90 },
-            { name: "NLP / NLU", level: 88 },
-            { name: "Computer Vision", level: 75 },
-            { name: "Prompt Engineering", level: 95 },
+            { name: "Python", tier: "Core" },
+            { name: "TensorFlow / PyTorch", tier: "Proficient" },
+            { name: "LLM Fine-tuning", tier: "Core" },
+            { name: "NLP / NLU", tier: "Core" },
+            { name: "Computer Vision", tier: "Proficient" },
+            { name: "Prompt Engineering", tier: "Core" },
         ],
     },
     {
         title: "Backend & APIs",
         skills: [
-            { name: "FastAPI", level: 92 },
-            { name: "Django / Flask", level: 80 },
-            { name: "REST & WebSocket", level: 90 },
-            { name: "PostgreSQL / Redis", level: 85 },
-            { name: "Docker & CI/CD", level: 78 },
-            { name: "AWS / GCP", level: 72 },
+            { name: "FastAPI", tier: "Core" },
+            { name: "Django / Flask", tier: "Proficient" },
+            { name: "REST & WebSocket", tier: "Core" },
+            { name: "PostgreSQL / Redis", tier: "Proficient" },
+            { name: "Docker & CI/CD", tier: "Proficient" },
+            { name: "AWS / GCP", tier: "Familiar" },
         ],
     },
     {
         title: "Frontend & Tools",
         skills: [
-            { name: "React / Next.js", level: 85 },
-            { name: "TypeScript", level: 82 },
-            { name: "Tailwind CSS", level: 88 },
-            { name: "Git / GitHub", level: 92 },
-            { name: "Figma / Design", level: 65 },
-            { name: "Agile / Scrum", level: 80 },
+            { name: "React / Next.js", tier: "Proficient" },
+            { name: "TypeScript", tier: "Proficient" },
+            { name: "Tailwind CSS", tier: "Core" },
+            { name: "Git / GitHub", tier: "Core" },
+            { name: "Figma / Design", tier: "Familiar" },
+            { name: "Agile / Scrum", tier: "Proficient" },
         ],
     },
 ];
+
+function TierDots({ tier }: { tier: Tier }) {
+    const filled = TIER_DOTS[tier];
+    return (
+        <span style={{ display: "inline-flex", gap: 4 }} aria-label={tier} title={tier}>
+            {[0, 1, 2].map((i) => (
+                <span
+                    key={i}
+                    style={{
+                        width: 6,
+                        height: 6,
+                        borderRadius: "50%",
+                        background: i < filled ? "var(--color-accent-primary)" : "var(--color-border-strong)",
+                    }}
+                />
+            ))}
+        </span>
+    );
+}
 
 export function SkillsSection() {
     return (
@@ -62,9 +89,33 @@ export function SkillsSection() {
                 />
 
                 <ScrollReveal delay={0.1}>
-                    <p className="section-description" style={{ marginBottom: 48 }}>
+                    <p className="section-description" style={{ marginBottom: 32 }}>
                         Technologies and tools I use to bring ideas to life.
                     </p>
+                </ScrollReveal>
+
+                <ScrollReveal delay={0.15}>
+                    <div
+                        style={{
+                            display: "flex",
+                            gap: 20,
+                            alignItems: "center",
+                            marginBottom: 40,
+                            fontSize: "var(--text-xs)",
+                            color: "var(--color-text-muted)",
+                            fontFamily: "var(--font-mono)",
+                        }}
+                    >
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                            <TierDots tier="Core" /> Core
+                        </span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                            <TierDots tier="Proficient" /> Proficient
+                        </span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                            <TierDots tier="Familiar" /> Familiar
+                        </span>
+                    </div>
                 </ScrollReveal>
 
                 <div
@@ -80,19 +131,8 @@ export function SkillsSection() {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            animate={{ 
-                                y: [0, -10, 0],
-                            }}
-                            transition={{ 
-                                y: {
-                                    duration: 6 + catIdx, 
-                                    repeat: Infinity, 
-                                    ease: "easeInOut",
-                                    delay: catIdx * 0.2
-                                },
-                                opacity: { duration: 0.5, delay: catIdx * 0.1 },
-                                default: { duration: 0.5, delay: catIdx * 0.1 }
-                            }}
+                            whileHover={{ y: -4 }}
+                            transition={{ duration: 0.5, delay: catIdx * 0.1 }}
                             className="glass-card"
                             style={{
                                 padding: 28,
@@ -112,60 +152,28 @@ export function SkillsSection() {
                                 {category.title}
                             </h3>
 
-                            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-                                {category.skills.map((skill, i) => (
-                                    <div key={skill.name}>
-                                        <div
+                            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                                {category.skills.map((skill) => (
+                                    <div
+                                        key={skill.name}
+                                        style={{
+                                            display: "flex",
+                                            justifyContent: "space-between",
+                                            alignItems: "center",
+                                            padding: "8px 0",
+                                            borderBottom: "1px solid var(--color-border)",
+                                        }}
+                                    >
+                                        <span
                                             style={{
-                                                display: "flex",
-                                                justifyContent: "space-between",
-                                                marginBottom: 6,
+                                                fontSize: "var(--text-sm)",
+                                                color: "var(--color-text-primary)",
+                                                fontWeight: 500,
                                             }}
                                         >
-                                            <span
-                                                style={{
-                                                    fontSize: "var(--text-sm)",
-                                                    color: "var(--color-text-primary)",
-                                                    fontWeight: 500,
-                                                }}
-                                            >
-                                                {skill.name}
-                                            </span>
-                                            <span
-                                                style={{
-                                                    fontSize: "var(--text-xs)",
-                                                    fontFamily: "var(--font-mono)",
-                                                    color: "var(--color-text-muted)",
-                                                }}
-                                            >
-                                                {skill.level}%
-                                            </span>
-                                        </div>
-                                        <div
-                                            style={{
-                                                height: 4,
-                                                borderRadius: "var(--radius-full)",
-                                                background: "var(--color-border)",
-                                                overflow: "hidden",
-                                            }}
-                                        >
-                                            <motion.div
-                                                initial={{ width: 0 }}
-                                                whileInView={{ width: `${skill.level}%` }}
-                                                viewport={{ once: true }}
-                                                transition={{ 
-                                                    duration: 1.5, 
-                                                    ease: "easeOut",
-                                                    delay: (catIdx * 6 + i) * 0.05
-                                                }}
-                                                style={{
-                                                    height: "100%",
-                                                    borderRadius: "var(--radius-full)",
-                                                    background:
-                                                        "linear-gradient(90deg, var(--color-accent-primary), var(--color-accent-secondary))",
-                                                }}
-                                            />
-                                        </div>
+                                            {skill.name}
+                                        </span>
+                                        <TierDots tier={skill.tier} />
                                     </div>
                                 ))}
                             </div>

@@ -105,21 +105,14 @@ export function Navigation() {
                             <a
                                 key={link.href}
                                 href={link.href}
+                                className="link-hover-accent"
                                 style={{
                                     fontFamily: "var(--font-body)",
                                     fontSize: "var(--text-sm)",
                                     color: "var(--color-text-secondary)",
                                     textDecoration: "none",
-                                    transition: "color var(--transition-fast)",
                                     fontWeight: 500,
                                 }}
-                                onMouseEnter={(e) =>
-                                    (e.currentTarget.style.color = "var(--color-accent-primary)")
-                                }
-                                onMouseLeave={(e) =>
-                                (e.currentTarget.style.color =
-                                    "var(--color-text-secondary)")
-                                }
                             >
                                 {link.label}
                             </a>

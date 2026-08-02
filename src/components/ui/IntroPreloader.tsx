@@ -3,22 +3,34 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+const INITIAL_LOGS = [
+    "SYSTEM INITIALIZATION...",
+    "DETECTING NEURAL ENGINE...",
+    "GPU ACCELERATION: ENABLED",
+    "LOADING BOANERGES CODES...",
+    "OPTIMIZING LLM AGENTS...",
+    "IDENTITY VERIFIED: BOANERGES",
+    "SYNC COMPLETE."
+];
+
+const SEEN_KEY = "mk-intro-seen";
+
 export function IntroPreloader() {
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(false);
     const [progress, setProgress] = useState(0);
     const [logs, setLogs] = useState<string[]>([]);
 
-    const INITIAL_LOGS = [
-        "SYSTEM INITIALIZATION...",
-        "DETECTING NEURAL ENGINE...",
-        "GPU ACCELERATION: ENABLED",
-        "LOADING BOANERGES CODES...",
-        "OPTIMIZING LLM AGENTS...",
-        "IDENTITY VERIFIED: BOANERGES",
-        "SYNC COMPLETE."
-    ];
+    // Play the boot sequence once per browser session, not on every refresh
+    useEffect(() => {
+        if (!sessionStorage.getItem(SEEN_KEY)) {
+            sessionStorage.setItem(SEEN_KEY, "1");
+            setLoading(true);
+        }
+    }, []);
 
     useEffect(() => {
+        if (!loading) return;
+
         let currentLog = 0;
         const logInterval = setInterval(() => {
             if (currentLog < INITIAL_LOGS.length) {
@@ -42,7 +54,7 @@ export function IntroPreloader() {
             clearInterval(logInterval);
             clearInterval(progressInterval);
         };
-    }, []);
+    }, [loading]);
 
     return (
         <AnimatePresence>

@@ -140,72 +140,39 @@ export function HeroSection() {
                         transition={{ delay: 1.4, duration: 0.6 }}
                         className="flex flex-col sm:flex-row items-center justify-start gap-4"
                     >
-                        <motion.div
-                            animate={{ 
-                                y: [0, -5, 0],
-                            }}
-                            transition={{ 
-                                duration: 4, 
-                                repeat: Infinity, 
-                                ease: "easeInOut" 
-                            }}
+                        <MagneticButton
+                            as="a"
+                            href="#projects"
+                            className="btn-primary"
+                            strength={0.25}
+                            style={{ alignItems: "center", gap: 8 }}
                         >
-                            <MagneticButton
-                                as="a"
-                                href="#projects"
-                                className="btn-primary"
-                                strength={0.25}
-                                style={{ alignItems: "center", gap: 8 }}
-                            >
-                                <Sparkles size={16} />
-                                View Projects
-                            </MagneticButton>
-                        </motion.div>
+                            <Sparkles size={16} />
+                            View Projects
+                        </MagneticButton>
 
-                        <motion.div
-                            animate={{ 
-                                y: [0, 5, 0],
-                            }}
-                            transition={{ 
-                                duration: 4.5, 
-                                repeat: Infinity, 
-                                ease: "easeInOut" 
-                            }}
+                        <MagneticButton
+                            as="a"
+                            href="/resume.pdf"
+                            target="_blank"
+                            className="btn-secondary"
+                            strength={0.25}
+                            style={{ alignItems: "center", gap: 8 }}
                         >
-                            <MagneticButton
-                                as="a"
-                                href="/resume.pdf"
-                                target="_blank"
-                                className="btn-secondary"
-                                strength={0.25}
-                                style={{ alignItems: "center", gap: 8 }}
-                            >
-                                <Download size={16} />
-                                Download CV
-                            </MagneticButton>
-                        </motion.div>
+                            <Download size={16} />
+                            Download CV
+                        </MagneticButton>
 
-                        <motion.div
-                            animate={{ 
-                                y: [0, -4, 0],
-                            }}
-                            transition={{ 
-                                duration: 3.5, 
-                                repeat: Infinity, 
-                                ease: "easeInOut" 
-                            }}
+                        <MagneticButton
+                            as="a"
+                            href="#contact"
+                            className="btn-secondary"
+                            strength={0.25}
+                            style={{ alignItems: "center", gap: 8 }}
                         >
-                            <MagneticButton
-                                as="a"
-                                href="#contact"
-                                className="btn-secondary"
-                                strength={0.25}
-                                style={{ alignItems: "center", gap: 8 }}
-                            >
-                                <Mail size={16} />
-                                Get In Touch
-                            </MagneticButton>
-                        </motion.div>
+                            <Mail size={16} />
+                            Get In Touch
+                        </MagneticButton>
                     </motion.div>
                 </div>
 
