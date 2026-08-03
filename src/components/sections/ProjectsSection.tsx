@@ -5,11 +5,22 @@ import Image from "next/image";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AnimatedText } from "@/components/motion/AnimatedText";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, Bot, BrainCircuit, Cpu, MessageSquare, Globe, ShoppingBag, Activity, GraduationCap } from "lucide-react";
+import { ExternalLink, Github, Bot, BrainCircuit, Cpu, MessageSquare, Globe, ShoppingBag, Activity, GraduationCap, ScanSearch } from "lucide-react";
 
 const CATEGORIES = ["All", "ML", "Full-Stack", "Automation"];
 
 const PROJECTS = [
+    {
+        title: "Object Detector",
+        description:
+            "Real-time object detection demo — upload an image and a pretrained YOLOv8 model draws bounding boxes and labels around what it finds, served through a FastAPI backend.",
+        categories: ["ML"],
+        tags: ["Python", "FastAPI", "YOLOv8", "PyTorch", "Docker"],
+        icon: ScanSearch,
+        href: "https://github.com/kolaw12/cv-object-detector", // TODO: swap for the live Render demo URL once deployed
+        github: "https://github.com/kolaw12/cv-object-detector",
+        metrics: { label: "Classes", value: "80" },
+    },
     {
         title: "StudyMate AI",
         description:
