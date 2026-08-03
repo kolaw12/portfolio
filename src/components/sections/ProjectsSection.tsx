@@ -17,7 +17,7 @@ const PROJECTS = [
         categories: ["ML"],
         tags: ["Python", "FastAPI", "YOLOv8", "PyTorch", "Docker"],
         icon: ScanSearch,
-        href: "https://github.com/kolaw12/cv-object-detector", // TODO: swap for the live Render demo URL once deployed
+        href: "https://cv-object-detector.onrender.com",
         github: "https://github.com/kolaw12/cv-object-detector",
         metrics: { label: "Classes", value: "80" },
     },
