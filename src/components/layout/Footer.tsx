@@ -1,140 +1,186 @@
 "use client";
 
-import { Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { Mail, Phone, Instagram, Linkedin, Github, Globe } from "lucide-react";
+import { PORTFOLIO_DATA, SocialLink } from "@/data/portfolioData";
 
-const SOCIAL_LINKS = [
-    { icon: Github, label: "GitHub", href: "https://github.com/kolaw12" },
-    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/jesutofunmi-kolawole-321696229" },
-    { icon: Twitter, label: "Twitter", href: "https://x.com/Boanerges50" },
-    { icon: Mail, label: "Email", href: "mailto:kolawolemoses50@gmail.com" },
-];
-
-const MARQUEE_TEXT =
-    "ML Engineer • Computer Vision • Object Detection • Image Segmentation • MLOps • Deep Learning • Model Deployment • Full-Stack • ";
+function getSocialIcon(platform: SocialLink["platform"]) {
+    switch (platform) {
+        case "instagram":
+            return <Instagram size={17} />;
+        case "linkedin":
+            return <Linkedin size={17} />;
+        case "github":
+            return <Github size={17} />;
+        default:
+            return <Globe size={17} />;
+    }
+}
 
 export function Footer() {
+    const { logo, navLinks, hero, footer } = PORTFOLIO_DATA;
+
     return (
         <footer
             style={{
-                borderTop: "1px solid var(--color-border)",
-                background: "var(--color-bg-elevated)",
-                paddingBottom: 80, // space for mini player
+                background: "var(--color-bg-base)",
+                borderTop: "1px solid rgba(255, 255, 255, 0.06)",
+                padding: "64px 24px 36px",
             }}
         >
-            {/* Marquee */}
-            <div className="marquee-container" style={{ padding: "24px 0", borderBottom: "1px solid var(--color-border)" }}>
-                <div className="marquee-content">
-                    {[...Array(4)].map((_, i) => (
-                        <span
-                            key={i}
-                            style={{
-                                fontFamily: "var(--font-display)",
-                                fontSize: "var(--text-base)",
-                                fontWeight: 700,
-                                color: "var(--color-text-muted)",
-                                letterSpacing: "-0.02em",
-                                paddingRight: 48,
-                            }}
-                        >
-                            {MARQUEE_TEXT}
-                        </span>
-                    ))}
-                </div>
-            </div>
-
-            {/* Footer content */}
             <div
                 style={{
                     maxWidth: 1200,
                     margin: "0 auto",
-                    padding: "48px 24px 24px",
                     display: "flex",
-                    flexWrap: "wrap",
-                    justifyContent: "space-between",
+                    flexDirection: "column",
                     alignItems: "center",
-                    gap: 24,
+                    textAlign: "center",
                 }}
             >
-                {/* Brand */}
-                <div>
-                    <div
-                        style={{
-                            fontFamily: "var(--font-display)",
-                            fontSize: "1.5rem",
-                            fontWeight: 700,
-                            color: "var(--color-accent-primary)",
-                            marginBottom: 8,
-                        }}
-                    >
-                        MK.
-                    </div>
-                    <p
-                        style={{
-                            fontSize: "var(--text-sm)",
-                            color: "var(--color-text-secondary)",
-                            maxWidth: 300,
-                            lineHeight: 1.6,
-                        }}
-                    >
-                        Building machine learning systems that ship, scale, and survive.
-                    </p>
-                </div>
-
-                {/* Social links */}
-                <div style={{ display: "flex", gap: 12 }}>
-                    {SOCIAL_LINKS.map((social) => {
-                        const Icon = social.icon;
-                        return (
-                            <a
-                                key={social.label}
-                                href={social.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={social.label}
-                                className="icon-btn"
-                                style={{
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    width: 44,
-                                    height: 44,
-                                    borderRadius: "var(--radius-full)",
-                                    border: "1px solid var(--color-border)",
-                                    color: "var(--color-text-secondary)",
-                                    textDecoration: "none",
-                                }}
-                            >
-                                <Icon size={20} />
-                            </a>
-                        );
-                    })}
-                </div>
-            </div>
-
-            {/* Copyright */}
-            <div
-                style={{
-                    maxWidth: 1200,
-                    margin: "0 auto",
-                    padding: "16px 24px 0",
-                    borderTop: "1px solid var(--color-border)",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    gap: 4,
-                }}
-            >
-                <p
-                    suppressHydrationWarning
+                {/* 1. Centered LOGO Placeholder */}
+                <a
+                    href="#hero"
                     style={{
-                        fontSize: "var(--text-xs)",
-                        color: "var(--color-text-muted)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 4,
+                        fontFamily: "var(--font-display)",
+                        fontSize: "1.75rem",
+                        fontWeight: 800,
+                        letterSpacing: "-0.03em",
+                        color: "var(--accent-orange)",
+                        textDecoration: "none",
+                        marginBottom: 28,
                     }}
                 >
-                    © {new Date().getFullYear()} Moses Kolawole — Boanerges codes
+                    {logo.text}
+                </a>
+
+                {/* 2. Repeated Nav Links */}
+                <nav
+                    style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexWrap: "wrap",
+                        gap: 28,
+                        marginBottom: 32,
+                    }}
+                    aria-label="Footer Navigation"
+                >
+                    {navLinks.map((link) => (
+                        <a
+                            key={link.href}
+                            href={link.href}
+                            style={{
+                                fontFamily: "var(--font-display)",
+                                fontSize: "0.95rem",
+                                fontWeight: 500,
+                                color: "var(--color-text-secondary)",
+                                textDecoration: "none",
+                                transition: "color var(--transition-fast)",
+                            }}
+                            onMouseEnter={(e) => {
+                                e.currentTarget.style.color = "var(--accent-orange)";
+                            }}
+                            onMouseLeave={(e) => {
+                                e.currentTarget.style.color = "var(--color-text-secondary)";
+                            }}
+                        >
+                            {link.label}
+                        </a>
+                    ))}
+                </nav>
+
+                {/* 3. Social Icons Row */}
+                <div
+                    style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 16,
+                        marginBottom: 36,
+                    }}
+                >
+                    {hero.socials.map((social) => (
+                        <a
+                            key={social.platform}
+                            href={social.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={social.label}
+                            className="social-icon-btn"
+                        >
+                            {getSocialIcon(social.platform)}
+                        </a>
+                    ))}
+                </div>
+
+                {/* 4. Contact Info: Email & Phone Placeholders */}
+                <div className="footer-contacts">
+                    <a
+                        href={`mailto:${footer.email}`}
+                        style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 10,
+                            color: "var(--color-text-primary)",
+                            fontSize: "0.95rem",
+                            textDecoration: "none",
+                            fontWeight: 500,
+                            transition: "color var(--transition-fast)",
+                        }}
+                        onMouseEnter={(e) => {
+                            e.currentTarget.style.color = "var(--accent-orange)";
+                        }}
+                        onMouseLeave={(e) => {
+                            e.currentTarget.style.color = "var(--color-text-primary)";
+                        }}
+                    >
+                        <Mail size={18} style={{ color: "var(--accent-orange)" }} />
+                        {footer.email}
+                    </a>
+
+                    <a
+                        href={`tel:${footer.phone.replace(/[^0-9+]/g, "")}`}
+                        style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 10,
+                            color: "var(--color-text-primary)",
+                            fontSize: "0.95rem",
+                            textDecoration: "none",
+                            fontWeight: 500,
+                            transition: "color var(--transition-fast)",
+                        }}
+                        onMouseEnter={(e) => {
+                            e.currentTarget.style.color = "var(--accent-orange)";
+                        }}
+                        onMouseLeave={(e) => {
+                            e.currentTarget.style.color = "var(--color-text-primary)";
+                        }}
+                    >
+                        <Phone size={18} style={{ color: "var(--accent-orange)" }} />
+                        {footer.phone}
+                    </a>
+                </div>
+
+                {/* 5. Horizontal Divider Line */}
+                <div
+                    style={{
+                        width: "100%",
+                        height: 1,
+                        background: "rgba(255, 255, 255, 0.08)",
+                        marginBottom: 24,
+                    }}
+                />
+
+                {/* 6. Bottom Credit Line */}
+                <p
+                    style={{
+                        fontSize: "0.85rem",
+                        color: "var(--color-text-muted)",
+                        fontWeight: 400,
+                    }}
+                >
+                    {footer.credit}
                 </p>
             </div>
         </footer>

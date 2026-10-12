@@ -1,29 +1,37 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { ThemeScript } from "@/components/theme/ThemeScript";
 import { Navigation } from "@/components/layout/Navigation";
 import { Footer } from "@/components/layout/Footer";
-import { NoiseOverlay } from "@/components/ui/NoiseOverlay";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { ParallaxBackground } from "@/components/ui/ParallaxBackground";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
     title: "Moses Kolawole | ML Engineer Portfolio",
     description:
-        "Portfolio of Moses Kolawole — ML Engineer specializing in computer vision, building and shipping production machine learning systems. View projects, skills, and get in touch.",
-    keywords: ["ML Engineer", "Computer Vision", "Machine Learning", "MLOps", "Portfolio", "Moses Kolawole", "MK"],
+        "Portfolio of Moses Kolawole — ML Engineer specializing in computer vision, model training pipelines, and production full-stack systems.",
+    keywords: [
+        "Moses Kolawole",
+        "ML Engineer",
+        "Computer Vision",
+        "Deep Learning",
+        "MLOps",
+        "Fullstack Developer",
+        "Python",
+        "PyTorch",
+        "Next.js",
+    ],
     authors: [{ name: "Moses Kolawole" }],
     openGraph: {
-        title: "Moses Kolawole | ML Engineer",
-        description: "ML Engineer specializing in computer vision — building systems that ship, scale, and survive.",
+        title: "Moses Kolawole | ML Engineer Portfolio",
+        description:
+            "Portfolio of Moses Kolawole — ML Engineer specializing in computer vision.",
         type: "website",
-        locale: "en_US",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Moses Kolawole | ML Engineer",
-        description: "ML Engineer specializing in computer vision — building systems that ship, scale, and survive.",
+        title: "Moses Kolawole | ML Engineer Portfolio",
+        description:
+            "Portfolio of Moses Kolawole — ML Engineer specializing in computer vision.",
     },
     robots: { index: true, follow: true },
 };
@@ -34,29 +42,26 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
             <head>
-                <ThemeScript />
                 <link rel="manifest" href="/manifest.json" />
                 <meta name="theme-color" content="#121212" />
                 <link rel="icon" href="/favicon.ico" />
             </head>
-            <body suppressHydrationWarning>
+            <body>
                 <a href="#main-content" className="skip-to-content">
                     Skip to content
                 </a>
                 <ScrollProgress />
-                <NoiseOverlay />
                 <Navigation />
-                <ParallaxBackground />
                 <main id="main-content">{children}</main>
                 <Footer />
                 <Toaster
                     position="bottom-right"
                     toastOptions={{
                         style: {
-                            background: "var(--color-bg-elevated)",
-                            border: "1px solid var(--color-border)",
+                            background: "var(--color-bg-card)",
+                            border: "1px solid var(--color-border-card)",
                             color: "var(--color-text-primary)",
                             fontFamily: "var(--font-body)",
                         },

@@ -1,184 +1,181 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import { AnimatedText } from "@/components/motion/AnimatedText";
+import { Code2, Cpu, Scan, Zap, Layers, Terminal } from "lucide-react";
+import { PORTFOLIO_DATA, SkillItem } from "@/data/portfolioData";
 
-type Tier = "Core" | "Proficient" | "Familiar";
-
-const TIER_DOTS: Record<Tier, number> = {
-    Core: 3,
-    Proficient: 2,
-    Familiar: 1,
-};
-
-const SKILL_CATEGORIES: { title: string; skills: { name: string; tier: Tier }[] }[] = [
-    {
-        title: "Computer Vision & ML",
-        skills: [
-            { name: "Computer Vision", tier: "Core" },
-            { name: "Object Detection & Segmentation", tier: "Core" },
-            { name: "PyTorch / TensorFlow", tier: "Core" },
-            { name: "Python", tier: "Core" },
-            { name: "OpenCV / Image Processing", tier: "Proficient" },
-            { name: "MLOps / Model Serving", tier: "Proficient" },
-        ],
-    },
-    {
-        title: "Backend & APIs",
-        skills: [
-            { name: "FastAPI", tier: "Core" },
-            { name: "Django / Flask", tier: "Proficient" },
-            { name: "REST & WebSocket", tier: "Core" },
-            { name: "PostgreSQL / Redis", tier: "Proficient" },
-            { name: "Docker & CI/CD", tier: "Proficient" },
-            { name: "AWS / GCP", tier: "Familiar" },
-        ],
-    },
-    {
-        title: "Frontend & Tools",
-        skills: [
-            { name: "React / Next.js", tier: "Proficient" },
-            { name: "TypeScript", tier: "Proficient" },
-            { name: "Tailwind CSS", tier: "Core" },
-            { name: "Git / GitHub", tier: "Core" },
-            { name: "Figma / Design", tier: "Familiar" },
-            { name: "Agile / Scrum", tier: "Proficient" },
-        ],
-    },
-];
-
-function TierDots({ tier }: { tier: Tier }) {
-    const filled = TIER_DOTS[tier];
-    return (
-        <span style={{ display: "inline-flex", gap: 4 }} aria-label={tier} title={tier}>
-            {[0, 1, 2].map((i) => (
-                <span
-                    key={i}
-                    style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: "50%",
-                        background: i < filled ? "var(--color-accent-primary)" : "var(--color-border-strong)",
-                    }}
-                />
-            ))}
-        </span>
-    );
+function SkillIconRenderer({ iconKey }: { iconKey: SkillItem["iconKey"] | string }) {
+    switch (iconKey) {
+        case "python":
+            return (
+                <span style={{ fontSize: "1.25rem", fontWeight: 800, color: "var(--accent-orange)", letterSpacing: "-0.03em" }}>
+                    Py
+                </span>
+            );
+        case "cv":
+            return <Scan size={30} style={{ color: "var(--accent-orange)" }} strokeWidth={2} />;
+        case "fastapi":
+            return <Zap size={30} style={{ color: "var(--accent-orange)" }} strokeWidth={2} />;
+        case "react":
+            return (
+                <svg width="32" height="32" viewBox="-11.5 -10.23174 23 20.46348" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="0" cy="0" r="2.05" fill="#FD6F00"/>
+                    <g stroke="#FD6F00" strokeWidth="1">
+                        <ellipse rx="11" ry="4.2"/>
+                        <ellipse rx="11" ry="4.2" transform="rotate(60)"/>
+                        <ellipse rx="11" ry="4.2" transform="rotate(120)"/>
+                    </g>
+                </svg>
+            );
+        case "docker":
+            return <Terminal size={28} style={{ color: "var(--accent-orange)" }} strokeWidth={2} />;
+        case "figma":
+            return (
+                <svg width="30" height="30" viewBox="0 0 38 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#FD6F00"/>
+                    <path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#FD6F00"/>
+                    <path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FD6F00"/>
+                    <path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#FD6F00"/>
+                    <path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#FD6F00"/>
+                </svg>
+            );
+        case "xd":
+            return (
+                <span style={{ fontSize: "1.3rem", fontWeight: 800, color: "var(--accent-orange)", letterSpacing: "-0.05em" }}>
+                    Xd
+                </span>
+            );
+        case "photoshop":
+            return (
+                <span style={{ fontSize: "1.3rem", fontWeight: 800, color: "var(--accent-orange)", letterSpacing: "-0.05em" }}>
+                    Ps
+                </span>
+            );
+        default:
+            return <Code2 size={28} style={{ color: "var(--accent-orange)" }} strokeWidth={2} />;
+    }
 }
 
 export function SkillsSection() {
+    const { skills } = PORTFOLIO_DATA;
+    const radius = 54;
+    const strokeWidth = 7;
+    const circumference = 2 * Math.PI * radius;
+
     return (
-        <section id="skills" className="section">
+        <section id="skills" className="section" style={{ paddingTop: "40px", paddingBottom: "70px" }}>
             <div className="section-container">
-                <ScrollReveal>
-                    <span className="section-label">03 — Skills</span>
-                </ScrollReveal>
+                {/* 5 Circular Progress Rings in a row */}
+                <div className="skills-container">
+                    {skills.items.map((skill, index) => {
+                        const strokeDashoffset = circumference - (skill.percentage / 100) * circumference;
 
-                <AnimatedText
-                    text="My Technical Arsenal"
-                    as="h2"
-                    style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "var(--text-4xl)",
-                        fontWeight: 600,
-                        letterSpacing: "-0.03em",
-                        lineHeight: 1.1,
-                        marginBottom: 16,
-                    }}
-                />
-
-                <ScrollReveal delay={0.1}>
-                    <p className="section-description" style={{ marginBottom: 32 }}>
-                        Technologies and tools I use to bring ideas to life.
-                    </p>
-                </ScrollReveal>
-
-                <ScrollReveal delay={0.15}>
-                    <div
-                        style={{
-                            display: "flex",
-                            gap: 20,
-                            alignItems: "center",
-                            marginBottom: 40,
-                            fontSize: "var(--text-xs)",
-                            color: "var(--color-text-muted)",
-                            fontFamily: "var(--font-body)",
-                        }}
-                    >
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                            <TierDots tier="Core" /> Core
-                        </span>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                            <TierDots tier="Proficient" /> Proficient
-                        </span>
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-                            <TierDots tier="Familiar" /> Familiar
-                        </span>
-                    </div>
-                </ScrollReveal>
-
-                <div
-                    style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                        gap: 24,
-                    }}
-                >
-                    {SKILL_CATEGORIES.map((category, catIdx) => (
-                        <motion.div
-                            key={category.title}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            whileHover={{ y: -4 }}
-                            transition={{ duration: 0.5, delay: catIdx * 0.1 }}
-                            className="glass-card"
-                            style={{
-                                padding: 28,
-                                height: "100%",
-                            }}
-                        >
-                            <h3
+                        return (
+                            <motion.div
+                                key={skill.name}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.4, delay: index * 0.1 }}
                                 style={{
-                                    fontFamily: "var(--font-display)",
-                                    fontSize: "var(--text-lg)",
-                                    fontWeight: 600,
-                                    marginBottom: 24,
-                                    letterSpacing: "-0.01em",
-                                    color: "var(--color-accent-primary)",
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    alignItems: "center",
+                                    minWidth: 120,
                                 }}
                             >
-                                {category.title}
-                            </h3>
-
-                            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                                {category.skills.map((skill) => (
-                                    <div
-                                        key={skill.name}
+                                {/* Circular Ring with centered icon */}
+                                <div
+                                    style={{
+                                        position: "relative",
+                                        width: 136,
+                                        height: 136,
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        marginBottom: 16,
+                                    }}
+                                >
+                                    <svg
+                                        width="136"
+                                        height="136"
+                                        viewBox="0 0 136 136"
                                         style={{
-                                            display: "flex",
-                                            justifyContent: "space-between",
-                                            alignItems: "center",
-                                            padding: "8px 0",
-                                            borderBottom: "1px solid var(--color-border)",
+                                            transform: "rotate(-90deg)",
+                                            overflow: "visible",
                                         }}
                                     >
-                                        <span
-                                            style={{
-                                                fontSize: "var(--text-sm)",
-                                                color: "var(--color-text-primary)",
-                                                fontWeight: 500,
-                                            }}
-                                        >
-                                            {skill.name}
-                                        </span>
-                                        <TierDots tier={skill.tier} />
+                                        {/* Background Track */}
+                                        <circle
+                                            cx="68"
+                                            cy="68"
+                                            r={radius}
+                                            fill="transparent"
+                                            stroke="#222222"
+                                            strokeWidth={strokeWidth}
+                                        />
+
+                                        {/* Orange Progress Arc */}
+                                        <motion.circle
+                                            cx="68"
+                                            cy="68"
+                                            r={radius}
+                                            fill="transparent"
+                                            stroke="var(--accent-orange)"
+                                            strokeWidth={strokeWidth}
+                                            strokeDasharray={circumference}
+                                            initial={{ strokeDashoffset: circumference }}
+                                            whileInView={{ strokeDashoffset }}
+                                            viewport={{ once: true }}
+                                            transition={{ duration: 1.2, delay: 0.2 + index * 0.1, ease: "easeOut" }}
+                                            strokeLinecap="round"
+                                        />
+                                    </svg>
+
+                                    {/* Centered Dark Inner Circle with Tool Icon */}
+                                    <div
+                                        style={{
+                                            position: "absolute",
+                                            width: 88,
+                                            height: 88,
+                                            borderRadius: "50%",
+                                            background: "radial-gradient(circle, #202020 0%, #151515 100%)",
+                                            border: "1px solid rgba(255, 255, 255, 0.06)",
+                                            display: "flex",
+                                            alignItems: "center",
+                                            justifyContent: "center",
+                                            boxShadow: "inset 0 2px 4px rgba(0,0,0,0.5)",
+                                        }}
+                                    >
+                                        <SkillIconRenderer iconKey={skill.iconKey} />
                                     </div>
-                                ))}
-                            </div>
-                        </motion.div>
-                    ))}
+                                </div>
+
+                                {/* Percentage & Tool Name beneath */}
+                                <span
+                                    style={{
+                                        fontFamily: "var(--font-display)",
+                                        fontSize: "1.25rem",
+                                        fontWeight: 700,
+                                        color: "#FFFFFF",
+                                        marginBottom: 4,
+                                    }}
+                                >
+                                    {skill.percentage}%
+                                </span>
+                                <span
+                                    style={{
+                                        fontSize: "0.95rem",
+                                        fontWeight: 500,
+                                        color: "var(--color-text-secondary)",
+                                        textAlign: "center",
+                                    }}
+                                >
+                                    {skill.name}
+                                </span>
+                            </motion.div>
+                        );
+                    })}
                 </div>
             </div>
         </section>

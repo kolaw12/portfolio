@@ -1,203 +1,241 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, Download, Mail } from "lucide-react";
-import { AnimatedText } from "@/components/motion/AnimatedText";
-import { Typewriter } from "@/components/motion/Typewriter";
+import { Download, Instagram, Linkedin, Github, Globe } from "lucide-react";
+import { PORTFOLIO_DATA, SocialLink } from "@/data/portfolioData";
+import { PortraitPlaceholder } from "@/components/ui/PortraitPlaceholder";
+
+function getSocialIcon(platform: SocialLink["platform"]) {
+    switch (platform) {
+        case "instagram":
+            return <Instagram size={18} />;
+        case "linkedin":
+            return <Linkedin size={18} />;
+        case "github":
+            return <Github size={18} />;
+        default:
+            return <Globe size={18} />;
+    }
+}
 
 export function HeroSection() {
+    const { hero, hireMeCta } = PORTFOLIO_DATA;
+
     return (
         <section
             id="hero"
             style={{
                 position: "relative",
-                minHeight: "100vh",
+                minHeight: "calc(100vh - var(--nav-height))",
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
+                paddingTop: "calc(var(--nav-height) + 24px)",
+                paddingBottom: "56px",
                 overflow: "hidden",
-                paddingTop: "var(--nav-height)",
             }}
         >
-            {/* Content layout: 2-column grid on desktop */}
-            <div
-                style={{
-                    position: "relative",
-                    zIndex: 2,
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))",
-                    alignItems: "center",
-                    gap: 48,
-                    width: "100%",
-                    maxWidth: 1200,
-                    padding: "0 24px",
-                }}
-            >
-                {/* Left Column: Text & CTAs */}
-                <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", textAlign: "left" }}>
-                    {/* Status badge */}
+            <div className="section-container">
+                <div
+                    style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 450px), 1fr))",
+                        alignItems: "center",
+                        gap: 36,
+                    }}
+                >
+                    {/* Left Column: Introductions, Roles, CTAs & Stats */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2, duration: 0.5 }}
+                        initial={{ opacity: 0, x: -30 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.6, ease: "easeOut" }}
                         style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: 8,
-                            padding: "6px 16px",
-                            borderRadius: "var(--radius-full)",
-                            border: "1px solid var(--color-border)",
-                            marginBottom: 24,
-                            fontSize: "var(--text-sm)",
-                            color: "var(--color-text-secondary)",
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "flex-start",
                         }}
                     >
+                        {/* Intro line: "Hi I am" in muted grey */}
                         <span
                             style={{
-                                width: 6,
-                                height: 6,
-                                borderRadius: "50%",
-                                background: "var(--color-accent-primary)",
+                                fontSize: "1.15rem",
+                                fontWeight: 500,
+                                color: "var(--color-text-secondary)",
+                                marginBottom: 8,
+                                letterSpacing: "-0.01em",
                             }}
-                        />
-                        <span>Available for opportunities</span>
+                        >
+                            {hero.greeting}
+                        </span>
+
+                        {/* Name in large bold white text */}
+                        <h1
+                            style={{
+                                fontFamily: "var(--font-display)",
+                                fontSize: "clamp(2.4rem, 5vw, 3.8rem)",
+                                fontWeight: 800,
+                                lineHeight: 1.15,
+                                color: "#FFFFFF",
+                                letterSpacing: "-0.02em",
+                                marginBottom: 8,
+                            }}
+                        >
+                            {hero.name}
+                        </h1>
+
+                        {/* Role / Title beneath in large orange bold text */}
+                        <h2
+                            style={{
+                                fontFamily: "var(--font-display)",
+                                fontSize: "clamp(1.8rem, 4.5vw, 3.4rem)",
+                                fontWeight: 800,
+                                lineHeight: 1.18,
+                                color: "var(--accent-orange)",
+                                letterSpacing: "-0.02em",
+                                marginBottom: 20,
+                            }}
+                        >
+                            {hero.role}
+                        </h2>
+
+                        {/* Mobile Portrait: Placed directly under the role on mobile for immediate visual impact */}
+                        <div className="hero-portrait-mobile">
+                            <PortraitPlaceholder
+                                imageSrc={hero.portrait.imagePath}
+                                alt={hero.portrait.altText}
+                                variant="circular"
+                                size={280}
+                                usePlaceholderOverride={hero.portrait.usePlaceholder}
+                            />
+                        </div>
+
+                        {/* Row of social icons: outlined circular buttons */}
+                        <div
+                            style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 14,
+                                marginBottom: 24,
+                            }}
+                        >
+                            {hero.socials.map((social) => (
+                                <a
+                                    key={social.platform}
+                                    href={social.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={social.label}
+                                    className="social-icon-btn"
+                                >
+                                    {getSocialIcon(social.platform)}
+                                </a>
+                            ))}
+                        </div>
+
+                        {/* Two buttons: "Hire Me" (solid orange) and "Download CV" (outlined) */}
+                        <div
+                            style={{
+                                display: "flex",
+                                alignItems: "center",
+                                flexWrap: "wrap",
+                                gap: 14,
+                                marginBottom: 32,
+                            }}
+                        >
+                            <a href={hireMeCta.href} className="btn-primary">
+                                {hireMeCta.label}
+                            </a>
+                            <a
+                                href={hero.resumeUrl}
+                                download="KOLAWOLE JESUTOFUNMI CV.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-outline"
+                            >
+                                <Download size={16} />
+                                Download CV
+                            </a>
+                        </div>
+
+                        {/* Three stat counters in a row matching reference card */}
+                        <div
+                            style={{
+                                width: "100%",
+                                maxWidth: 520,
+                                background: "var(--color-bg-card)",
+                                border: "1px solid var(--color-border-card)",
+                                borderRadius: "var(--radius-lg)",
+                                padding: "clamp(14px, 3.5vw, 20px) clamp(10px, 3vw, 24px)",
+                                display: "grid",
+                                gridTemplateColumns: "repeat(3, 1fr)",
+                                gap: "clamp(8px, 2vw, 16px)",
+                                boxShadow: "0 10px 30px rgba(0, 0, 0, 0.4)",
+                            }}
+                        >
+                            {hero.stats.map((stat, idx) => (
+                                <div
+                                    key={stat.label}
+                                    style={{
+                                        display: "flex",
+                                        flexDirection: "column",
+                                        alignItems: "center",
+                                        textAlign: "center",
+                                        borderRight:
+                                            idx < hero.stats.length - 1
+                                                ? "1px solid rgba(255, 255, 255, 0.08)"
+                                                : "none",
+                                        paddingRight: idx < hero.stats.length - 1 ? "clamp(6px, 1.5vw, 12px)" : 0,
+                                    }}
+                                >
+                                    <span
+                                        style={{
+                                            fontFamily: "var(--font-display)",
+                                            fontSize: "clamp(1.25rem, 4.5vw, 1.85rem)",
+                                            fontWeight: 800,
+                                            color: "var(--accent-orange)",
+                                            lineHeight: 1.2,
+                                            marginBottom: 4,
+                                        }}
+                                    >
+                                        {stat.value}
+                                    </span>
+                                    <span
+                                        style={{
+                                            fontSize: "clamp(0.72rem, 2.3vw, 0.85rem)",
+                                            fontWeight: 500,
+                                            color: "var(--color-text-secondary)",
+                                            lineHeight: 1.3,
+                                            whiteSpace: "nowrap",
+                                        }}
+                                    >
+                                        {stat.label}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
                     </motion.div>
 
-                    {/* Headline */}
-                    <AnimatedText
-                        text="I Build Intelligent Systems That Matter"
-                        as="h1"
-                        delay={0.3}
-                        style={{
-                            fontFamily: "var(--font-display)",
-                            fontSize: "var(--text-hero)",
-                            fontWeight: 500,
-                            lineHeight: 1.05,
-                            letterSpacing: "-0.02em",
-                            marginBottom: 24,
-                            justifyContent: "flex-start",
-                        }}
-                    />
-
-                    {/* Subtitle */}
-                    <Typewriter
-                        text="ML Engineer specializing in computer vision — crafting production-grade image and video intelligence systems, model training pipelines, and MLOps infrastructure that ships, scales, and survives."
-                        as="p"
-                        delay={1.2}
-                        speed={0.03}
-                        style={{
-                            fontSize: "var(--text-xl)",
-                            color: "var(--color-text-secondary)",
-                            maxWidth: 500,
-                            marginBottom: 40,
-                            lineHeight: 1.6,
-                        }}
-                    />
-
-                    {/* CTA buttons */}
+                    {/* Right Column: Circular-backdrop portrait photo placeholder (Desktop only) */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 1.4, duration: 0.6 }}
-                        className="flex flex-col sm:flex-row items-center justify-start gap-4"
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+                        className="hero-portrait-desktop"
+                        style={{
+                            justifyContent: "center",
+                            alignItems: "center",
+                            position: "relative",
+                        }}
                     >
-                        <a href="#projects" className="btn-primary">
-                            View Projects
-                        </a>
-                        <a href="/resume.pdf" target="_blank" className="btn-secondary" style={{ alignItems: "center", gap: 8 }}>
-                            <Download size={16} />
-                            Download CV
-                        </a>
-                        <a href="#contact" className="btn-secondary" style={{ alignItems: "center", gap: 8 }}>
-                            <Mail size={16} />
-                            Get In Touch
-                        </a>
+                        <PortraitPlaceholder
+                            imageSrc={hero.portrait.imagePath}
+                            alt={hero.portrait.altText}
+                            variant="circular"
+                            size={430}
+                            usePlaceholderOverride={hero.portrait.usePlaceholder}
+                        />
                     </motion.div>
                 </div>
-
-                {/* Right Column: Profile Portrait */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5, duration: 0.7 }}
-                    style={{
-                        position: "relative",
-                        width: "100%",
-                        aspectRatio: "3/4",
-                        maxWidth: 460,
-                        margin: "0 auto",
-                        border: "1px solid var(--color-border)",
-                    }}
-                >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                        src="/images/hero-profile.png"
-                        alt="Moses Kolawole"
-                        style={{
-                            width: "100%",
-                            height: "100%",
-                            objectFit: "cover",
-                            display: "block",
-                        }}
-                    />
-
-                    {/* Flat index-style label */}
-                    <div
-                        style={{
-                            position: "absolute",
-                            bottom: 16,
-                            left: 16,
-                            background: "var(--color-bg-base)",
-                            border: "1px solid var(--color-border)",
-                            color: "var(--color-text-primary)",
-                            padding: "6px 14px",
-                            fontFamily: "var(--font-body)",
-                            fontWeight: 600,
-                            fontSize: "var(--text-xs)",
-                            letterSpacing: "0.08em",
-                            textTransform: "uppercase",
-                        }}
-                    >
-ML Engineer
-                    </div>
-                </motion.div>
             </div>
-
-            {/* Scroll indicator */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 2, duration: 0.5 }}
-                style={{
-                    position: "absolute",
-                    bottom: 40,
-                    left: "50%",
-                    transform: "translateX(-50%)",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: 8,
-                    zIndex: 2,
-                }}
-            >
-                <span
-                    style={{
-                        fontSize: "var(--text-xs)",
-                        color: "var(--color-text-muted)",
-                        fontFamily: "var(--font-body)",
-                        letterSpacing: "0.1em",
-                    }}
-                >
-                    SCROLL
-                </span>
-                <motion.div
-                    animate={{ y: [0, 8, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                >
-                    <ArrowDown size={16} style={{ color: "var(--color-text-muted)" }} />
-                </motion.div>
-            </motion.div>
-
         </section>
     );
 }
