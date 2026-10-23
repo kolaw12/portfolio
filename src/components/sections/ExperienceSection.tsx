@@ -27,7 +27,7 @@ const EXPERIENCES = [
         description:
             "Building production-grade ML applications including intelligent study tools, document processors, and recommendation frameworks. Designing scalable ML pipelines and APIs.",
         highlights: [
-            "Developed StudyMate AI — an ML-powered learning platform",
+            "Developed OlukoAI — an ML-powered learning platform",
             "Built document intelligence pipeline with OCR and NLP",
             "Created reusable model evaluation toolkit",
         ],

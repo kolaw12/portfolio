@@ -21,6 +21,11 @@ export const metadata: Metadata = {
         "Next.js",
     ],
     authors: [{ name: "Moses Kolawole" }],
+    manifest: "/manifest.json",
+    icons: {
+        icon: "/favicon.ico",
+        apple: "/apple-touch-icon.png",
+    },
     openGraph: {
         title: "Moses Kolawole | ML Engineer Portfolio",
         description:
@@ -44,9 +49,7 @@ export default function RootLayout({
     return (
         <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
             <head>
-                <link rel="manifest" href="/manifest.json" />
                 <meta name="theme-color" content="#121212" />
-                <link rel="icon" href="/favicon.ico" />
             </head>
             <body>
                 <a href="#main-content" className="skip-to-content">

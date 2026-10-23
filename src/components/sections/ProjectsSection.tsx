@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { AnimatedText } from "@/components/motion/AnimatedText";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, Bot, BrainCircuit, Cpu, MessageSquare, Globe, ShoppingBag, Activity, GraduationCap, ScanSearch } from "lucide-react";
+import { ExternalLink, Github, Bot, BrainCircuit, Cpu, MessageSquare, Globe, ShoppingBag, Activity, GraduationCap, ScanSearch, BookOpen } from "lucide-react";
 
 const CATEGORIES = ["All", "ML", "Full-Stack", "Automation"];
 
@@ -19,30 +19,31 @@ const PROJECTS = [
         icon: ScanSearch,
         href: "https://cv-object-detector.onrender.com",
         github: "https://github.com/kolaw12/cv-object-detector",
+        image: "/images/object-detector-homepage.png",
         metrics: { label: "Classes", value: "80" },
     },
     {
-        title: "StudyMate AI",
+        title: "OlukoAI",
         description:
             "Intelligent study companion powered by ML models — document processing, voice narration, quiz generation, and text-to-speech for learning material.",
         categories: ["ML"],
         tags: ["FastAPI", "React", "NLP", "TTS", "OCR"],
         icon: BrainCircuit,
-        href: "https://github.com/kolaw12/studymate-ai.git",
+        href: "https://oluko-ai.vercel.app/",
         github: "https://github.com/kolaw12/studymate-ai.git",
-        image: "/images/studymate.png",
+        image: "/images/olukoai-homepage.png",
         metrics: { label: "Accuracy", value: "94%" },
     },
     {
-        title: "Macro Estates",
+        title: "MetroGroup",
         description:
             "Premium real estate platform featuring high-end property listings, advanced search filters, and a cinematic user experience.",
         categories: ["Full-Stack"],
         tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
         icon: Globe,
-        href: "https://metroscape1.vercel.app/",
+        href: "https://www.mtscape.com",
         github: "https://github.com/kolaw12",
-        image: "/images/macro-estates.png",
+        image: "/images/metrogroup-homepage.png",
         metrics: { label: "Perf", value: "100/100" },
     },
     {
@@ -54,7 +55,7 @@ const PROJECTS = [
         icon: Activity,
         href: "https://elyse-residence-kohl.vercel.app/",
         github: "https://github.com/kolaw12",
-        image: "/images/elyse-residence.png",
+        image: "/images/elyse-homepage.png",
         metrics: { label: "Load", value: "0.8s" },
     },
     {
@@ -64,10 +65,22 @@ const PROJECTS = [
         categories: ["Full-Stack"],
         tags: ["Next.js", "Tailwind CSS", "TypeScript", "Vercel"],
         icon: GraduationCap,
-        href: "https://best-legacy.vercel.app/",
+        href: "https://www.blds.com.ng",
         github: "https://github.com/kolaw12/best-legacy-school.git",
-        image: "/images/best-legacy.png",
+        image: "/images/best-legacy-homepage.png",
         metrics: { label: "Users", value: "1k+" },
+    },
+    {
+        title: "BiblioDesk",
+        description:
+            "Library management dashboard for organizing books, students, borrowing, returns, defaulters, inventory availability, and outstanding fines.",
+        categories: ["Full-Stack"],
+        tags: ["Next.js", "TypeScript", "Dashboard", "Database"],
+        icon: BookOpen,
+        href: "https://library-management-system-beta-khaki.vercel.app/",
+        github: "https://github.com/kolaw12",
+        image: "/images/bibliodesk.png",
+        metrics: { label: "System", value: "Live" },
     },
     {
         title: "AI Quiz Generator",
@@ -89,6 +102,7 @@ const PROJECTS = [
         icon: Activity,
         href: "https://health-care-virid.vercel.app/",
         github: "https://github.com/kolaw12/HealthCare.git",
+        image: "/images/healthcare-agency.png",
         metrics: { label: "Uptime", value: "99.9%" },
     },
     {
@@ -115,14 +129,15 @@ const PROJECTS = [
         metrics: { label: "Conversion", value: "+15%" },
     },
     {
-        title: "Aza Quest",
+        title: "AzaQuest",
         description:
-            "Feature-rich e-commerce platform with a focus on mobile responsiveness, seamless checkout, and dynamic product grids.",
+            "Modern e-commerce storefront for a Lagos clothing brand, featuring curated collections, responsive product discovery, and a streamlined shopping experience.",
         categories: ["Full-Stack"],
         tags: ["Next.js", "React", "State Management", "Tailwind"],
         icon: ShoppingBag,
-        href: "https://aza-quest.vercel.app",
+        href: "https://azaquest.vercel.app/",
         github: "https://github.com/kolaw12",
+        image: "/images/azaquest.png",
         metrics: { label: "Sales", value: "Live" },
     },
     {

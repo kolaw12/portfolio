@@ -1,6 +1,7 @@
 "use client";
 
 import { Mail, Phone, Instagram, Linkedin, Github, Globe } from "lucide-react";
+import Image from "next/image";
 import { PORTFOLIO_DATA, SocialLink } from "@/data/portfolioData";
 
 function getSocialIcon(platform: SocialLink["platform"]) {
@@ -37,20 +38,23 @@ export function Footer() {
                     textAlign: "center",
                 }}
             >
-                {/* 1. Centered LOGO Placeholder */}
+                {/* 1. Centered brand logo */}
                 <a
                     href="#hero"
+                    aria-label="Go to homepage"
                     style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1.75rem",
-                        fontWeight: 800,
-                        letterSpacing: "-0.03em",
-                        color: "var(--accent-orange)",
                         textDecoration: "none",
                         marginBottom: 28,
+                        display: "inline-flex",
                     }}
                 >
-                    {logo.text}
+                    <Image
+                        src={logo.imagePath}
+                        alt={logo.altText}
+                        width={72}
+                        height={72}
+                        style={{ width: 72, height: 72, objectFit: "contain" }}
+                    />
                 </a>
 
                 {/* 2. Repeated Nav Links */}

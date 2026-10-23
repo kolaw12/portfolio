@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 
 export function Navigation() {
@@ -66,22 +67,24 @@ export function Navigation() {
                         padding: "0 24px",
                     }}
                 >
-                    {/* Left: LOGO Placeholder */}
+                    {/* Left: brand logo */}
                     <a
                         href="#hero"
+                        aria-label="Go to homepage"
                         style={{
-                            fontFamily: "var(--font-display)",
-                            fontSize: "1.6rem",
-                            fontWeight: 800,
-                            letterSpacing: "-0.03em",
-                            color: "var(--accent-orange)",
                             textDecoration: "none",
                             display: "inline-flex",
                             alignItems: "center",
                         }}
                     >
-                        {logo.text}
-                        <span style={{ color: "#FFFFFF" }}>{logo.highlight}</span>
+                        <Image
+                            src={logo.imagePath}
+                            alt={logo.altText}
+                            width={48}
+                            height={48}
+                            priority
+                            style={{ width: 48, height: 48, objectFit: "contain" }}
+                        />
                     </a>
 
                     {/* Center / Right: Desktop Navigation Links */}
