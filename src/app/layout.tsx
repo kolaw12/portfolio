@@ -1,76 +1,75 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import { Navigation } from "@/components/layout/Navigation";
-import { Footer } from "@/components/layout/Footer";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { Toaster } from "sonner";
+import "./globals.css";
 
 export const metadata: Metadata = {
-    title: "Moses Kolawole | ML Engineer Portfolio",
+  title: "Moses Kolawole | AI & ML Engineer, Full-Stack Developer",
+  description:
+    "Moses Kolawole is an AI & machine learning engineer and full-stack developer in Lagos building agentic AI, computer vision pipelines, and production web products.",
+  keywords: [
+    "Moses Kolawole",
+    "Kolawole Jesutofunmi Moses",
+    "ML Engineer",
+    "AI Engineer",
+    "Computer Vision",
+    "Agentic AI",
+    "RAG",
+    "Full-Stack Developer",
+    "PyTorch",
+    "Next.js",
+    "Lagos",
+  ],
+  authors: [{ name: "Moses Kolawole" }],
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+  openGraph: {
+    title: "Moses Kolawole | AI & ML Engineer, Full-Stack Developer",
     description:
-        "Portfolio of Moses Kolawole — ML Engineer specializing in computer vision, model training pipelines, and production full-stack systems.",
-    keywords: [
-        "Moses Kolawole",
-        "ML Engineer",
-        "Computer Vision",
-        "Deep Learning",
-        "MLOps",
-        "Fullstack Developer",
-        "Python",
-        "PyTorch",
-        "Next.js",
-    ],
-    authors: [{ name: "Moses Kolawole" }],
-    manifest: "/manifest.json",
-    icons: {
-        icon: "/favicon.ico",
-        apple: "/apple-touch-icon.png",
-    },
-    openGraph: {
-        title: "Moses Kolawole | ML Engineer Portfolio",
-        description:
-            "Portfolio of Moses Kolawole — ML Engineer specializing in computer vision.",
-        type: "website",
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: "Moses Kolawole | ML Engineer Portfolio",
-        description:
-            "Portfolio of Moses Kolawole — ML Engineer specializing in computer vision.",
-    },
-    robots: { index: true, follow: true },
+      "AI & ML engineer and full-stack developer based in Lagos building agentic AI, computer vision, and production web products.",
+    type: "profile",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Moses Kolawole | AI & ML Engineer, Full-Stack Developer",
+    description:
+      "AI & ML engineer and full-stack developer based in Lagos building agentic AI, computer vision, and production web products.",
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
-    children,
+  children,
 }: {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }) {
-    return (
-        <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
-            <head>
-                <meta name="theme-color" content="#121212" />
-            </head>
-            <body>
-                <a href="#main-content" className="skip-to-content">
-                    Skip to content
-                </a>
-                <ScrollProgress />
-                <Navigation />
-                <main id="main-content">{children}</main>
-                <Footer />
-                <Toaster
-                    position="bottom-right"
-                    toastOptions={{
-                        style: {
-                            background: "var(--color-bg-card)",
-                            border: "1px solid var(--color-border-card)",
-                            color: "var(--color-text-primary)",
-                            fontFamily: "var(--font-body)",
-                        },
-                    }}
-                />
-            </body>
-        </html>
-    );
+  return (
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
+      <head>
+        <meta name="theme-color" content="#0b0b0c" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>
+        {children}
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              background: "#141313",
+              border: "1px solid #f2efea24",
+              color: "#f2efea",
+              fontFamily: "var(--font)",
+            },
+          }}
+        />
+      </body>
+    </html>
+  );
 }
